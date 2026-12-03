@@ -9,6 +9,7 @@ dim_profesional es SCD tipo 2 sobre (nombre, especialidad_id):
  - una fila por versión, con vigente_desde, vigente_hasta (exclusivo) y es_actual;
  - un cambio cierra la versión actual en profesional.actualizado_en y abre otra;
  - la foto repetida no crea versiones (se compara el hash de atributos);
+ - una foto con actualizado_en anterior a la versión vigente se ignora;
  - la primera versión arranca en 1900-01-01 para cubrir citas viejas.
 """
 from __future__ import annotations
@@ -104,7 +105,11 @@ def _scd2_profesional(existente: DataFrame, foto: DataFrame) -> DataFrame:
         "a.vigente_desde", "a.vigente_hasta", "a.es_actual", "a.hash_atributos")
 
     # 3) Cambio: se cierra la versión actual y se abre otra en actualizado_en.
-    cambio = j.where(F.col("a.profesional_sk").isNotNull() & (F.col("a.hash_atributos") != F.col("s.hash_atributos")))
+    distinto = F.col("a.profesional_sk").isNotNull() & (F.col("a.hash_atributos") != F.col("s.hash_atributos"))
+    # Una foto más vieja que la versión vigente no la reemplaza (lote repetido o atrasado).
+    vieja = distinto & (F.col("s.actualizado_en") <= F.col("a.vigente_desde"))
+    sin_cambio = j.where(vieja).select([F.col(f"a.{c}") for c in cols])
+    cambio = j.where(distinto & ~vieja)
     corte = F.greatest(F.col("s.actualizado_en"), F.col("a.vigente_desde") + F.expr("INTERVAL 1 SECOND"))
     cerradas = cambio.select(
         "a.profesional_sk", "a.profesional_id", "a.clinica_id", "a.nombre", "a.especialidad_id", "a.especialidad",
@@ -124,5 +129,6 @@ def _scd2_profesional(existente: DataFrame, foto: DataFrame) -> DataFrame:
     return (historia.select(cols)
             .unionByName(ausentes.select(cols))
             .unionByName(iguales.select(cols))
+            .unionByName(sin_cambio.select(cols))
             .unionByName(cerradas.select(cols))
             .unionByName(por_numerar.select(cols)))

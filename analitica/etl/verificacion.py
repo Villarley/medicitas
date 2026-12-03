@@ -21,7 +21,10 @@ def conectar(db: str = "default"):
 def consultar(sql: str, db: str = "default") -> list[tuple]:
     with closing(conectar(db)) as conn, closing(conn.cursor()) as cur:
         cur.execute(sql)
-        return cur.fetchall()
+        try:
+            return cur.fetchall()
+        except TypeError:  # sentencias sin resultado (DDL): PyHive no trae columnas
+            return []
 
 
 def verificar(ent: Entorno, aplicacion_id: str) -> dict:

@@ -89,8 +89,9 @@ def preparar(spark: SparkSession, ent: Entorno, aplicacion_id: str, modo: str = 
         df = _leer_crudo(spark, ruta_lote(ent, m["lote_id"]), "cita").withColumn("lote_id", F.lit(m["lote_id"]))
         citas = df if citas is None else citas.unionByName(df)
 
-    # ---- Dimensiones: foto del lote más reciente, claves estables ----
-    ultimo = ruta_lote(ent, ids_lotes[-1])
+    # ---- Dimensiones: foto del lote completo más reciente (aunque ya esté
+    # aplicado), así repetir un lote viejo no trae una foto vieja. Claves estables.
+    ultimo = ruta_lote(ent, lotes_completos(ent)[-1]["lote_id"])
     crudas = {t: _leer_crudo(spark, ultimo, t) for t in ("clinica", "profesional", "servicio", "especialidad")}
     existentes = {n: _tabla_o_vacia(spark, ent, n, s) for n, s in (
         ("dim_clinica", esquemas.DIM_CLINICA), ("dim_servicio", esquemas.DIM_SERVICIO),

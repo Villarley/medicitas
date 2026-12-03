@@ -368,8 +368,12 @@ BEGIN
             ini := t AT TIME ZONE p.tz;
             BEGIN
               PERFORM set_config('app.usuario_id', rec::text, true);
-              INSERT INTO cita (clinica_id, paciente_id, profesional_id, servicio_id, inicio, fin, creada_por)
-              VALUES (p.clinica_id, pac, p.id, s.id, ini, ini, rec) RETURNING id INTO nueva;
+              -- Etapa 2: la reserva se hizo entre 6 horas y 20 días antes de la cita
+              -- (nunca en el futuro), para que la anticipación tenga sentido.
+              INSERT INTO cita (clinica_id, paciente_id, profesional_id, servicio_id, inicio, fin, creada_por, creada_en)
+              VALUES (p.clinica_id, pac, p.id, s.id, ini, ini, rec,
+                      least(now(), ini - make_interval(hours => 6 + floor(random() * 474)::int)))
+              RETURNING id INTO nueva;
               r := random();
               IF ini < now() THEN
                 IF r < 0.75 THEN
