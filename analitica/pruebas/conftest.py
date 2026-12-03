@@ -151,3 +151,23 @@ def datos_grafico(token: str, ds: int, metricas, columnas, filtros=None, extras=
 
 def clave_admin_superset():
     return os.environ["SUPERSET_ADMIN_USER"], os.environ["SUPERSET_ADMIN_PASSWORD"]
+
+
+class SesionWeb:
+    """Sesión de navegador contra Superset (cookie + token CSRF del formulario de login).
+
+    Es lo que tendría un usuario real o un atacante con su cuenta: sirve para
+    probar que las escrituras fallan por permisos y no por falta de CSRF."""
+
+    def __init__(self, usuario: str, clave: str):
+        import re
+        self.s = requests.Session()
+        html = self.s.get(f"{SUPERSET}/login/", timeout=30).text
+        self.csrf = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', html).group(1)
+        r = self.s.post(f"{SUPERSET}/login/", data={"username": usuario, "password": clave, "csrf_token": self.csrf},
+                        timeout=30, allow_redirects=True)
+        r.raise_for_status()
+
+    def __call__(self, metodo: str, ruta: str, **kw) -> requests.Response:
+        h = {"X-CSRFToken": self.csrf, "Referer": f"{SUPERSET}/"}
+        return self.s.request(metodo, f"{SUPERSET}{ruta}", headers=h, timeout=120, **kw)
