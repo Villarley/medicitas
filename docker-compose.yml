@@ -11,6 +11,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      ETL_DB_PASSWORD: ${ETL_DB_PASSWORD}
       TZ: UTC
     volumes:
       - ./db/init:/docker-entrypoint-initdb.d:ro
