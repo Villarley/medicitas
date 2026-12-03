@@ -1,0 +1,27 @@
+slice_name: a) Citas por estado (tabla)
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 10000
+  query_mode: aggregate
+  groupby:
+  - mes_atencion
+  metrics:
+  - reservadas
+  - atendidas
+  - ausentes
+  - canceladas
+  - reprogramadas
+  - citas
+  show_totals: true
+  order_desc: false
+query_context: null
+cache_timeout: null
+uuid: 14fa3152-eb06-46ac-834b-2deae73eaa42
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

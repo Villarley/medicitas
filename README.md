@@ -24,6 +24,44 @@ La primera vez Keycloak tarda alrededor de un minuto. Listo cuando `curl localho
 
 Para empezar de cero (base y realm nuevos): `docker compose down -v && docker compose up --build`.
 
+## Etapa 2 · Capa analítica OLAP
+
+La Etapa 2 suma, sobre el mismo sistema, una capa analítica por lotes: Spark extrae del OLTP con una cuenta de solo lectura, transforma con PySpark, publica tablas Parquet catalogadas en Hive Metastore y Superset las consulta por Spark Thrift Server. Airflow coordina el proceso. La versión entregada de la Etapa 1 es el tag `etapa-1`.
+
+```
+cp .env.example .env
+docker compose up --build -d     # o: make arrancar
+make carga-inicial               # carga histórica (primer lote)
+make dag                         # incremental por Airflow
+make pruebas                     # Etapa 1 + Etapa 2
+make limpiar                     # borra todo, incluidos volúmenes
+```
+
+| Consola | URL | Usuario |
+|---|---|---|
+| Superset | http://localhost:8088/superset/dashboard/medicitas-indicadores/ | `evaluador` (admin) o `admin.<clínica>` |
+| Airflow | http://localhost:8081 | `evaluador` |
+| Spark SQL (beeline, DBeaver) | `jdbc:hive2://localhost:10000/analitica` | sin clave |
+
+Claves en `.env` (`SUPERSET_ADMIN_PASSWORD`, `SUPERSET_CLAVE_CLINICAS`, `AIRFLOW_ADMIN_PASSWORD`). La primera vez el arranque completo tarda unos minutos (Keycloak, metastore y Superset). Recomendado: 8 GB para Docker.
+
+Otros comandos: `make estado` (checkpoint y lotes pendientes), `make reprocesar DESDE=2026-10 HASTA=2026-11`, `make recuperar`, `make control`, `make prueba-ca1`, `make exportar-superset`.
+
+| Documento | Contenido |
+|---|---|
+| [docs/etapa2/PLAN.md](docs/etapa2/PLAN.md) | Plan, reparto y orden de trabajo |
+| [docs/etapa2/arquitectura.md](docs/etapa2/arquitectura.md) | Diagrama, servicios, versiones, puertos, volúmenes, cuentas, recursos medidos |
+| [docs/etapa2/extraccion.md](docs/etapa2/extraccion.md) | Esquema de extracción, corte, checkpoint, lotes, carga inicial e incremental (E2-1 a E2-4) |
+| [docs/etapa2/etl-y-dag.md](docs/etapa2/etl-y-dag.md) | Transformación PySpark, cuarentena, DAG (E2-5, E2-6) |
+| [docs/etapa2/modelo.md](docs/etapa2/modelo.md) | Estrella, diccionario, particionamiento, validaciones, SCD2 (E2-7) |
+| [docs/etapa2/publicacion.md](docs/etapa2/publicacion.md) | Idempotencia, publicación y recuperación de particiones (E2-8) |
+| [docs/etapa2/indicadores.md](docs/etapa2/indicadores.md) | Fórmulas, limitaciones, Superset y caché (E2-9) |
+| [docs/etapa2/seguridad.md](docs/etapa2/seguridad.md) | Privacidad, roles, RLS (E2-10) |
+| [docs/etapa2/pruebas.md](docs/etapa2/pruebas.md) | Matriz requisito, prueba, evidencia |
+| [docs/etapa2/optimizacion.md](docs/etapa2/optimizacion.md) | Experimento de optimización (E2-12) |
+
+Estructura nueva: `analitica/etl` (jobs PySpark), `analitica/dags`, `analitica/sql/indicadores`, `analitica/docker` (imágenes y arranque de Hive, Airflow y Superset), `analitica/datos/control`, `analitica/pruebas`, `analitica/superset/export`, `analitica/evidencia`, `Makefile`.
+
 ## Pruebas
 
 Con el stack arriba, un solo comando corre las unitarias y las de integración contra el stack real:

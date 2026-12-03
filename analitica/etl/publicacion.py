@@ -138,6 +138,7 @@ def publicar(spark: SparkSession, ent: Entorno, aplicacion_id: str, modo: str = 
     diario = {
         "aplicacion_id": aplicacion_id, "modo": modo, "lotes": m["lotes"], "metricas": m["metricas"],
         "particiones": m["particiones"], "estado": "preparado", "cambios": cambios,
+        "validacion": {k: c["ok"] for k, c in v["checks"].items()},
         "ultima_carga_previa": str(estado_previo.get("ultima_carga_en")) if estado_previo.get("ultima_carga_en") else None,
         "ultima_completa_previa": estado_previo.get("ultima_aplicacion_completa"),
         "inicio": inicio or ahora_iso(), "actualizado_en": ahora_iso(),

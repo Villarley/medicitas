@@ -47,6 +47,7 @@ Todo lo de `/data` vive en un solo volumen de Docker (`datos_analitica`) montado
 | `airflow-init`, `airflow-webserver`, `airflow-scheduler` | imagen propia sobre apache/airflow:2.10.4 con Java 17 y PySpark 3.5.3 | Orquestación. Los jobs corren Spark en modo local dentro del worker. |
 | `superset-init`, `superset` | imagen propia sobre apache/superset:4.1.1 con PyHive | Dashboard, roles por clínica y RLS. |
 | `superset-redis` | redis:7-alpine | Caché de resultados de Superset (separada de la caché de la API). |
+| `datos-permisos` | alpine | Prepara el volumen compartido `/data`. |
 
 ## 4. Requisito por requisito
 
@@ -89,7 +90,7 @@ Cada fila dice qué se construye, dónde queda y con qué prueba se demuestra. "
 
 ### E2-6 · DAG de Airflow
 
-- DAG `medicitas_etl`: `recuperar_publicacion` > `extraer` > `validar_lote` > `transformar` > `validar_staging` > `publicar` > `verificar_publicacion` > `invalidar_cache` > `registrar_ejecucion`.
+- DAG `medicitas_etl`: `id_aplicacion` > `recuperar_publicacion` > `extraer` > `transformar` > `validar` > `publicar` > `verificar`. La validación del lote crudo va dentro de `extraer` (antes de darlo por listo); el registro de la ejecución y la invalidación de la caché de Superset van dentro de `publicar`.
 - Parámetros: `modo` (`incremental`, `inicial`, `reprocesar`), `desde_mes`, `hasta_mes`, `lote`. Reintentos 2, `max_active_runs=1`, programado cada hora y disparable a mano.
 - Métricas por ejecución en `ctl_ejecucion` (leídos, válidos, rechazados, aplicados, tiempos, estado).
 
@@ -121,7 +122,7 @@ Cada fila dice qué se construye, dónde queda y con qué prueba se demuestra. "
 ### E2-11 · Ejecución local
 
 - `cp .env.example .env && docker compose up --build -d` levanta y configura todo, incluido Superset (base, datasets, gráficos, dashboard, roles y RLS por script).
-- `Makefile` con `carga-inicial`, `dag`, `pruebas`, `control`, `limpiar`.
+- `Makefile` con `arrancar`, `carga-inicial`, `dag`, `reprocesar`, `recuperar`, `estado`, `pruebas`, `control`, `exportar-superset`, `limpiar`.
 
 ### E2-12 · Optimización medida (Brian)
 
@@ -138,12 +139,12 @@ Cada fila dice qué se construye, dónde queda y con qué prueba se demuestra. "
 
 | CA | Archivo | Qué verifica |
 |---|---|---|
-| CA1 | `pruebas/test_ca1_instalacion.py` | Tablas consultables desde sesión nueva tras reiniciar Spark y Metastore; dashboard presente tras reiniciar Superset |
+| CA1 | `pruebas/ca1_reinicio.sh` + `test_ca1_reinicio.py` | Tablas consultables desde sesión nueva tras reiniciar Spark y Metastore; dashboard presente tras reiniciar Superset |
 | CA2 | `pruebas/test_ca2_recorrido.py` | API crea, cancela, finaliza y reprograma; el lote siguiente actualiza el warehouse |
-| CA3 | `pruebas/test_control.py::test_repetir_lote` | Mismo lote dos veces, mismos hechos e indicadores |
+| CA3 | `pruebas/test_control.py::test_repetir_lote` y `test_reprocesar_periodo` | Mismo lote dos veces, mismos hechos e indicadores |
 | CA4 | `pruebas/test_ca4_recuperacion.py` | Extracción interrumpida, tarea interrumpida, publicación interrumpida |
 | CA5 | `pruebas/test_control.py::test_cuarentena_y_orden` | Inválidos con motivo; versión vieja no revierte |
-| CA6 | `pruebas/test_control.py::test_indicadores` | Los cuatro indicadores contra `datos/control/esperado.json` |
+| CA6 | `pruebas/test_control.py::test_indicadores_spark_sql` y `test_ca6_superset.py` | Los cuatro indicadores contra `datos/control/esperado.json` |
 | CA7 | `pruebas/test_ca7_aislamiento.py` | Superset con cuentas de clínica |
 | CA8 | `go test` de la Etapa 1 + experimento de Brian | Regresión y medición |
 
@@ -173,3 +174,12 @@ Brian trabaja en su propia rama (`brian/optimizacion`) y abre PR contra `etapa2-
 - Fechas de entrega y defensa (Discord). Cuando estén, van a Todoist.
 - Confirmar el tercer integrante y si el profe ya publicó su Compose base.
 - Video de hasta 10 minutos y declaración de IA.
+
+## 9. Estado al 3 de diciembre (primera noche)
+
+| Pieza | Estado |
+|---|---|
+| E2-1 a E2-11, SCD2 | Implementado y probado en la pila local (ver `pruebas.md`) |
+| E2-12 | Pendiente, Brian (`optimizacion.md` tiene la guía) |
+| Tag `etapa-1` | Falta subirlo (el entorno donde se trabajó no puede publicar tags) |
+| Video, declaración de IA final | Pendiente |

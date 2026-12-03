@@ -1,0 +1,18 @@
+slice_name: "d) Anticipaci\xF3n promedio (horas)"
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  datasource: 1__table
+  viz_type: big_number_total
+  adhoc_filters: []
+  row_limit: 10000
+  metric: anticipacion_promedio_horas
+  subheader: sin reprogramadas
+  y_axis_format: ',.1f'
+query_context: null
+cache_timeout: null
+uuid: 50967849-924f-4e3e-a6ea-a0391861d450
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

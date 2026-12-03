@@ -1,0 +1,27 @@
+slice_name: "c) Cancelaci\xF3n por servicio"
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 10000
+  query_mode: aggregate
+  groupby:
+  - servicio
+  metrics:
+  - reservadas
+  - atendidas
+  - ausentes
+  - canceladas
+  - tasa_cancelacion
+  show_totals: true
+  timeseries_limit_metric: tasa_cancelacion
+  order_desc: true
+query_context: null
+cache_timeout: null
+uuid: a9a48ddb-2090-42e8-80b7-d2de4b1e31a7
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

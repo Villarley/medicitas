@@ -1,0 +1,21 @@
+slice_name: "\xDAltima carga completada"
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 2__table
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 10000
+  query_mode: raw
+  all_columns:
+  - clinica
+  - ultima_carga_local
+  - aplicacion_id
+  order_by_cols: []
+query_context: null
+cache_timeout: null
+uuid: 9561c9b4-70b3-49a7-b501-0a7dffaf61fd
+version: 1.0.0
+dataset_uuid: 8b4c6b77-34f0-45f6-8136-e8e0e4c9fb81
