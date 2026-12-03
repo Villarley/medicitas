@@ -1,6 +1,8 @@
-# MediCitas · Etapa 1
-# cp .env.example .env && docker compose up --build
-# Los servicios se hablan por nombre (db, redis, keycloak).
+# MediCitas · Etapa 1 (núcleo transaccional) + Etapa 2 (capa analítica OLAP)
+# cp .env.example .env && docker compose up --build -d
+# Los servicios se hablan por nombre dentro de la red de Compose.
+# Los puertos de las consolas analíticas quedan en 127.0.0.1: son herramientas
+# del evaluador, no canales para usuarios finales.
 name: medicitas
 
 services:
@@ -70,5 +72,187 @@ services:
     ports:
       - "8000:8000"
 
+  # ------------------------------------------------------------------
+  # Etapa 2 · capa analítica
+  # ------------------------------------------------------------------
+
+  # Prepara la zona persistente compartida: un único volumen montado en /data
+  # en todos los servicios que leen o escriben el warehouse.
+  datos-permisos:
+    image: alpine:3.20
+    command: ["sh", "-c", "mkdir -p /data/raw /data/staging /data/warehouse /data/control && chown -R 50000:0 /data && chmod 755 /data"]
+    volumes:
+      - datos_analitica:/data
+
+  # Metadatos de Hive Metastore, Airflow y Superset (una base cada uno).
+  analitica-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${ANALITICA_DB_USER}
+      POSTGRES_PASSWORD: ${ANALITICA_DB_PASSWORD}
+      HIVE_DB_PASSWORD: ${HIVE_DB_PASSWORD}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD}
+    volumes:
+      - ./analitica/docker/analitica-db:/docker-entrypoint-initdb.d:ro
+      - analitica_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  hive-metastore:
+    build: ./analitica/docker/hive
+    image: medicitas-hive
+    depends_on:
+      analitica-db: {condition: service_healthy}
+      datos-permisos: {condition: service_completed_successfully}
+    environment:
+      SERVICE_OPTS: >-
+        -Djavax.jdo.option.ConnectionDriverName=org.postgresql.Driver
+        -Djavax.jdo.option.ConnectionURL=jdbc:postgresql://analitica-db:5432/metastore
+        -Djavax.jdo.option.ConnectionUserName=hive
+        -Djavax.jdo.option.ConnectionPassword=${HIVE_DB_PASSWORD}
+        -Dhive.metastore.warehouse.dir=/data/warehouse
+    volumes:
+      # Solo lectura: el metastore guarda ubicaciones, nunca escribe datos.
+      - datos_analitica:/data:ro
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9083'"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  # Spark SQL por protocolo HiveServer2. El motor es Spark; no hay Hive independiente.
+  spark-thrift:
+    image: apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+    depends_on:
+      hive-metastore: {condition: service_healthy}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --class
+      - org.apache.spark.sql.hive.thriftserver.HiveThriftServer2
+      - --name
+      - medicitas-thrift
+      - --master
+      - local[2]
+      - --driver-memory
+      - ${SPARK_THRIFT_MEMORIA:-1g}
+      - --conf
+      - spark.sql.catalogImplementation=hive
+      - --conf
+      - spark.hadoop.hive.metastore.uris=thrift://hive-metastore:9083
+      - --conf
+      - spark.sql.warehouse.dir=/data/warehouse
+      - --conf
+      - spark.sql.session.timeZone=UTC
+      - --conf
+      - spark.ui.enabled=false
+      - --hiveconf
+      - hive.server2.thrift.port=10000
+      - --hiveconf
+      - hive.server2.thrift.bind.host=0.0.0.0
+      - spark-internal
+    volumes:
+      - datos_analitica:/data:ro
+    ports:
+      - "127.0.0.1:10000:10000"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/10000'"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  # Migra Airflow, crea su admin y crea el catálogo vacío (bases, tablas, vistas).
+  airflow-init:
+    build: ./analitica/docker/airflow
+    image: medicitas-airflow
+    env_file: .env
+    environment: &airflow_env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@analitica-db:5432/airflow
+      AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY}
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY}
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/medicitas/dags
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
+      DATA_ROOT: /data
+    command: ["bash", "-c", "airflow db migrate && (airflow users create --role Admin --username $${AIRFLOW_ADMIN_USER} --password $${AIRFLOW_ADMIN_PASSWORD} --firstname Evaluador --lastname MediCitas --email evaluador@medicitas.local || true) && python -m etl.cli inicializar"]
+    depends_on:
+      analitica-db: {condition: service_healthy}
+      hive-metastore: {condition: service_healthy}
+      db: {condition: service_healthy}
+    volumes: &airflow_vols
+      - ./analitica:/opt/medicitas
+      - datos_analitica:/data
+
+  airflow-scheduler:
+    build: ./analitica/docker/airflow
+    image: medicitas-airflow
+    env_file: .env
+    environment: *airflow_env
+    command: ["airflow", "scheduler"]
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+      spark-thrift: {condition: service_healthy}
+    volumes: *airflow_vols
+    healthcheck:
+      test: ["CMD-SHELL", "airflow jobs check --job-type SchedulerJob --hostname \"$${HOSTNAME}\""]
+      interval: 15s
+      timeout: 15s
+      retries: 20
+
+  airflow-webserver:
+    build: ./analitica/docker/airflow
+    image: medicitas-airflow
+    env_file: .env
+    environment: *airflow_env
+    command: ["airflow", "webserver", "--port", "8080"]
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+    volumes: *airflow_vols
+    ports:
+      - "127.0.0.1:8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  superset-redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - superset_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  superset:
+    build: ./analitica/docker/superset
+    image: medicitas-superset
+    env_file: .env
+    command: ["/app/medicitas/arrancar.sh"]
+    depends_on:
+      analitica-db: {condition: service_healthy}
+      superset-redis: {condition: service_healthy}
+      spark-thrift: {condition: service_healthy}
+      airflow-init: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:8088:8088"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8088/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+
 volumes:
   pgdata:
+  analitica_pgdata:
+  datos_analitica:
+  superset_redis:
