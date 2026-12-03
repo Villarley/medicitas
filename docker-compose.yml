@@ -178,7 +178,7 @@ services:
       AIRFLOW__CORE__DAGS_FOLDER: /opt/medicitas/dags
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
       AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "30"
-      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
+      AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
       DATA_ROOT: /data
     command: ["bash", "-c", "airflow db migrate && (airflow users create --role Admin --username $${AIRFLOW_ADMIN_USER} --password $${AIRFLOW_ADMIN_PASSWORD} --firstname Evaluador --lastname MediCitas --email evaluador@medicitas.local || true) && python -m etl.cli inicializar"]
     depends_on:

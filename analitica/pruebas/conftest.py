@@ -77,3 +77,77 @@ def cerca(a, b, tol=1e-5) -> bool:
 @pytest.fixture(scope="session")
 def esperado() -> dict:
     return json.loads((RAIZ / "datos" / "control" / "esperado.json").read_text(encoding="utf-8"))
+
+
+# ---------------- API de la Etapa 1, Airflow y Superset ----------------
+import time as _time  # noqa: E402
+
+import requests  # noqa: E402
+
+API = os.environ.get("API_URL_INTERNA", "http://api:8000") + "/api/v1"
+KEYCLOAK = os.environ.get("KEYCLOAK_URL_INTERNA", "http://keycloak:8080")
+AIRFLOW = "http://airflow-webserver:8080/api/v1"
+SUPERSET = os.environ.get("SUPERSET_URL", "http://superset:8088")
+
+
+def token_api(usuario: str) -> str:
+    r = requests.post(f"{KEYCLOAK}/realms/medicitas/protocol/openid-connect/token", data={
+        "grant_type": "password", "client_id": os.environ.get("KEYCLOAK_CLI_CLIENT_ID", "medicitas-cli"),
+        "username": usuario, "password": os.environ["CLAVE_USUARIOS_PRUEBA"]}, timeout=30)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def api(metodo: str, ruta: str, token: str, **kw) -> requests.Response:
+    return requests.request(metodo, f"{API}{ruta}", headers={"Authorization": f"Bearer {token}"}, timeout=30, **kw)
+
+
+def correr_dag(conf: dict | None = None, timeout: int = 900) -> dict:
+    """Dispara medicitas_etl por la API de Airflow y espera a que termine."""
+    auth = (os.environ["AIRFLOW_ADMIN_USER"], os.environ["AIRFLOW_ADMIN_PASSWORD"])
+    requests.patch(f"{AIRFLOW}/dags/medicitas_etl", json={"is_paused": False}, auth=auth, timeout=30).raise_for_status()
+    # Si el scheduler ya lanzó una corrida programada, se espera a que termine (max_active_runs=1).
+    r = requests.post(f"{AIRFLOW}/dags/medicitas_etl/dagRuns", json={"conf": conf or {}}, auth=auth, timeout=30)
+    r.raise_for_status()
+    run_id = r.json()["dag_run_id"]
+    fin = _time.time() + timeout
+    while _time.time() < fin:
+        run = requests.get(f"{AIRFLOW}/dags/medicitas_etl/dagRuns/{run_id}", auth=auth, timeout=30).json()
+        if run["state"] in ("success", "failed"):
+            tareas = requests.get(f"{AIRFLOW}/dags/medicitas_etl/dagRuns/{run_id}/taskInstances", auth=auth,
+                                  timeout=30).json()["task_instances"]
+            run["tareas"] = {t["task_id"]: t["state"] for t in tareas}
+            return run
+        _time.sleep(5)
+    raise TimeoutError(f"El DAG {run_id} no terminó en {timeout}s")
+
+
+def token_superset(usuario: str, clave: str) -> str:
+    r = requests.post(f"{SUPERSET}/api/v1/security/login",
+                      json={"username": usuario, "password": clave, "provider": "db", "refresh": False}, timeout=30)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def superset(metodo: str, ruta: str, token: str, **kw) -> requests.Response:
+    return requests.request(metodo, f"{SUPERSET}{ruta}", headers={"Authorization": f"Bearer {token}"}, timeout=120, **kw)
+
+
+def dataset_id(token: str, nombre: str) -> int:
+    q = f"(filters:!((col:table_name,opr:eq,value:{nombre})))"
+    r = superset("GET", f"/api/v1/dataset/?q={q}", token)
+    r.raise_for_status()
+    return r.json()["result"][0]["id"]
+
+
+def datos_grafico(token: str, ds: int, metricas, columnas, filtros=None, extras=None) -> requests.Response:
+    consulta = {"metrics": metricas, "columns": columnas, "filters": filtros or [], "row_limit": 10000}
+    if extras:
+        consulta["extras"] = extras
+    return superset("POST", "/api/v1/chart/data", token, json={
+        "datasource": {"id": ds, "type": "table"}, "queries": [consulta],
+        "result_format": "json", "result_type": "full"})
+
+
+def clave_admin_superset():
+    return os.environ["SUPERSET_ADMIN_USER"], os.environ["SUPERSET_ADMIN_PASSWORD"]
