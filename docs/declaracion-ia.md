@@ -45,4 +45,4 @@ Qué hizo la herramienta, a partir del enunciado de la Etapa 2:
 
 Decisiones de diseño que propuso la herramienta: el corte por secuencia con `LOCK SHARE`, la publicación por cambio de ubicación de partición con diario y bandera, el bloqueo de consultas con `assert_true` en las vistas, el instante de creación para SCD2 y la política de cuarentena para dimensiones faltantes.
 
-Verificaciones (completar por el grupo): qué se revisó a mano, qué pruebas se corrieron y en qué máquina, qué se cambió de lo propuesto. El experimento de optimización (E2-12) lo hace Brian; si usa la herramienta, lo declara acá.
+Verificaciones (completar por el grupo): qué se revisó a mano, qué pruebas se corrieron y en qué máquina, qué se cambió de lo propuesto. El experimento de optimización (E2-12) lo hace Fabián; si usa la herramienta, lo declara acá.

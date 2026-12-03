@@ -22,7 +22,7 @@ Los resultados esperados (`esperado.json`) se calcularon a mano a partir de los 
 
 ## Conjunto de rendimiento
 
-Lo genera Brian para E2-12 con volumen y semilla configurables (ver `optimizacion.md`).
+Lo genera Fabián para E2-12 con volumen y semilla configurables (ver `optimizacion.md`).
 
 ## Matriz
 
@@ -48,7 +48,7 @@ Lo genera Brian para E2-12 con volumen y semilla configurables (ver `optimizacio
 | CA6 | Inspección visual del dashboard | E2-9 | Producción | Cuatro indicadores, filtros, última carga | `evidencia/dashboard-*.png` |
 | CA7 | `test_ca7_aislamiento.py` (6 pruebas) | E2-10 | Cuentas `admin.<clinica>` | Ver `seguridad.md` | `evidencia/pruebas-etapa2.txt` |
 | CA8 | `go test ./...` en el contenedor de la API | Etapa 1 | Pila arriba | Pasan carrera, deadlock, identidad, aislamiento y el resto | `evidencia/pruebas-etapa1.txt` |
-| CA8 | Experimento de optimización | E2-12 | Ver `optimizacion.md` | Tres corridas por variante, mismo resultado | pendiente (Brian) |
+| CA8 | Experimento de optimización | E2-12 | Ver `optimizacion.md` | Tres corridas por variante, mismo resultado | pendiente (Fabián) |
 | SCD2 | `test_control.py::test_scd2_asociacion_historica` | módulo SCD2 | Control con cambio de especialidad | Dos versiones sin solape; citas antes y después con su especialidad | `evidencia/pruebas-etapa2.txt` |
 
 La independencia del resultado esperado: en el control lo calculamos a mano; en CA6 de Superset comparamos contra otra implementación (los `.sql`), que a su vez está verificada contra el control; en CA2 y CA4 lo esperado sale del OLTP (conteos hasta el corte, estado devuelto por la API), no del warehouse.

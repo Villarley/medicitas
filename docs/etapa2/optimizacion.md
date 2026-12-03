@@ -1,12 +1,12 @@
-# Optimización medida (E2-12) · a cargo de Brian
+# Optimización medida (E2-12) · a cargo de Fabián
 
-> Estado: **pendiente**. Este archivo es la guía y la plantilla del informe. Lo completa Brian con sus propias mediciones y lo tiene que poder defender solo.
+> Estado: **pendiente**. Este archivo es la guía y la plantilla del informe. Lo completa Fabián con sus propias mediciones y lo tiene que poder defender solo.
 
 ## Qué pide el enunciado
 
 Elegir una transformación Spark o una consulta Spark SQL del warehouse, encontrar un cuello de botella con el plan de ejecución o las métricas de Spark, cambiar una cosa y comparar contra la versión inicial. Mismos datos, mismo hardware, mismas condiciones, al menos tres corridas por variante. Una variante más rápida que da otro resultado no cuenta. No se exige una mejora mínima.
 
-## Propuesta (Brian puede cambiarla)
+## Propuesta (Fabián puede cambiarla)
 
 Consulta: `analitica/sql/indicadores/b_tasa_ausentismo.sql` para un mes.
 
@@ -19,7 +19,7 @@ Qué mirar en el plan (`EXPLAIN FORMATTED`): en el `FileScan parquet analitica.h
 
 ## Pasos
 
-1. Rama propia: `git checkout -b brian/optimizacion etapa2-olap`.
+1. Rama propia: `git checkout -b fabian/optimizacion etapa2-olap`.
 2. Generador de datos de rendimiento en `analitica/rendimiento/generar.py`: escribe un lote crudo sintético (formato de `esquemas.CRUDOS`) con `--citas N --meses M --semilla S`, y lo registra con `extraccion.registrar_lote_externo` en el entorno `rendimiento`. Declarar y justificar N (por ejemplo, 2 millones de citas en 36 meses: suficiente para que la lectura domine el tiempo en una laptop).
 3. Cargarlo: `python -m etl.cli ciclo --entorno rendimiento`.
 4. Script del experimento `analitica/rendimiento/medir.py`:
