@@ -1,0 +1,13 @@
+.s                                                                       [100%]
+1 passed, 1 skipped in 1.41s
+ Container medicitas-hive-metastore-1 Restarting 
+ Container medicitas-hive-metastore-1 Started 
+hive-metastore: healthy
+ Container medicitas-spark-thrift-1 Restarting 
+ Container medicitas-superset-1 Restarting 
+ Container medicitas-spark-thrift-1 Started 
+ Container medicitas-superset-1 Started 
+spark-thrift: healthy
+superset: healthy
+s.                                                                       [100%]
+1 passed, 1 skipped in 10.69s

@@ -1,0 +1,145 @@
+?   	medicitas/api/cmd/api	[no test files]
+?   	medicitas/api/cmd/medircache	[no test files]
+?   	medicitas/api/internal/auth	[no test files]
+?   	medicitas/api/internal/cache	[no test files]
+?   	medicitas/api/internal/citas	[no test files]
+?   	medicitas/api/internal/config	[no test files]
+=== RUN   TestTraducir
+=== RUN   TestTraducir/23P01cita_sin_solape_profesional
+=== RUN   TestTraducir/23P01cita_sin_solape_paciente
+=== RUN   TestTraducir/23P01horario_sin_solape
+=== RUN   TestTraducir/23505
+=== RUN   TestTraducir/23503
+=== RUN   TestTraducir/23514
+=== RUN   TestTraducir/22P02
+=== RUN   TestTraducir/42501
+=== RUN   TestTraducir/MC001
+=== RUN   TestTraducir/MC002
+=== RUN   TestTraducir/MC003
+=== RUN   TestTraducir/MC004
+=== RUN   TestTraducir/MC005
+=== RUN   TestTraducir/MC006
+=== RUN   TestTraducir/MC007
+=== RUN   TestTraducir/MC008
+=== RUN   TestTraducir/MC009
+=== RUN   TestTraducir/MC010
+=== RUN   TestTraducir/MC011
+--- PASS: TestTraducir (0.00s)
+    --- PASS: TestTraducir/23P01cita_sin_solape_profesional (0.00s)
+    --- PASS: TestTraducir/23P01cita_sin_solape_paciente (0.00s)
+    --- PASS: TestTraducir/23P01horario_sin_solape (0.00s)
+    --- PASS: TestTraducir/23505 (0.00s)
+    --- PASS: TestTraducir/23503 (0.00s)
+    --- PASS: TestTraducir/23514 (0.00s)
+    --- PASS: TestTraducir/22P02 (0.00s)
+    --- PASS: TestTraducir/42501 (0.00s)
+    --- PASS: TestTraducir/MC001 (0.00s)
+    --- PASS: TestTraducir/MC002 (0.00s)
+    --- PASS: TestTraducir/MC003 (0.00s)
+    --- PASS: TestTraducir/MC004 (0.00s)
+    --- PASS: TestTraducir/MC005 (0.00s)
+    --- PASS: TestTraducir/MC006 (0.00s)
+    --- PASS: TestTraducir/MC007 (0.00s)
+    --- PASS: TestTraducir/MC008 (0.00s)
+    --- PASS: TestTraducir/MC009 (0.00s)
+    --- PASS: TestTraducir/MC010 (0.00s)
+    --- PASS: TestTraducir/MC011 (0.00s)
+PASS
+ok  	medicitas/api/internal/db	0.003s
+=== RUN   TestCalcularEspacios
+=== RUN   TestCalcularEspacios/jornada_partida_de_30_min
+=== RUN   TestCalcularEspacios/servicio_de_45_no_cabe_al_final_del_bloque
+=== RUN   TestCalcularEspacios/servicio_más_largo_que_el_bloque
+=== RUN   TestCalcularEspacios/bloqueo_tapa_la_mañana
+=== RUN   TestCalcularEspacios/cita_ocupa_un_espacio
+=== RUN   TestCalcularEspacios/cita_de_otro_servicio_pisa_dos_espacios
+=== RUN   TestCalcularEspacios/cita_que_termina_justo_al_inicio_no_estorba
+=== RUN   TestCalcularEspacios/sin_horario_ese_día
+=== RUN   TestCalcularEspacios/espacios_pasados_se_descartan
+=== RUN   TestCalcularEspacios/duración_inválida
+=== RUN   TestCalcularEspacios/zona_de_Panamá
+--- PASS: TestCalcularEspacios (0.00s)
+    --- PASS: TestCalcularEspacios/jornada_partida_de_30_min (0.00s)
+    --- PASS: TestCalcularEspacios/servicio_de_45_no_cabe_al_final_del_bloque (0.00s)
+    --- PASS: TestCalcularEspacios/servicio_más_largo_que_el_bloque (0.00s)
+    --- PASS: TestCalcularEspacios/bloqueo_tapa_la_mañana (0.00s)
+    --- PASS: TestCalcularEspacios/cita_ocupa_un_espacio (0.00s)
+    --- PASS: TestCalcularEspacios/cita_de_otro_servicio_pisa_dos_espacios (0.00s)
+    --- PASS: TestCalcularEspacios/cita_que_termina_justo_al_inicio_no_estorba (0.00s)
+    --- PASS: TestCalcularEspacios/sin_horario_ese_día (0.00s)
+    --- PASS: TestCalcularEspacios/espacios_pasados_se_descartan (0.00s)
+    --- PASS: TestCalcularEspacios/duración_inválida (0.00s)
+    --- PASS: TestCalcularEspacios/zona_de_Panamá (0.00s)
+PASS
+ok  	medicitas/api/internal/disponibilidad	0.003s
+?   	medicitas/api/internal/errores	[no test files]
+=== RUN   TestInstante
+--- PASS: TestInstante (0.00s)
+=== RUN   TestPaginacion
+--- PASS: TestPaginacion (0.00s)
+=== RUN   TestRequerido
+--- PASS: TestRequerido (0.00s)
+PASS
+ok  	medicitas/api/internal/http	0.004s
+?   	medicitas/api/internal/identidad	[no test files]
+?   	medicitas/api/internal/keycloak	[no test files]
+=== RUN   TestHorarios
+--- PASS: TestHorarios (0.83s)
+=== RUN   TestBloqueoYConflictos
+--- PASS: TestBloqueoYConflictos (0.08s)
+=== RUN   TestProfesionalSoloLoPropio
+--- PASS: TestProfesionalSoloLoPropio (0.66s)
+=== RUN   TestAgendaDelDia
+--- PASS: TestAgendaDelDia (0.30s)
+=== RUN   TestFugaEnRutasDeGestion
+--- PASS: TestFugaEnRutasDeGestion (0.36s)
+=== RUN   TestFugaEnCitasYDisponibilidad
+--- PASS: TestFugaEnCitasYDisponibilidad (0.06s)
+=== RUN   TestBitacoraInmutable
+--- PASS: TestBitacoraInmutable (0.08s)
+=== RUN   TestCacheNoMiente
+--- PASS: TestCacheNoMiente (0.06s)
+=== RUN   TestDisponibilidadSinCacheIgualConCache
+--- PASS: TestDisponibilidadSinCacheIgualConCache (0.04s)
+=== RUN   TestDisponibilidadPorServicio
+--- PASS: TestDisponibilidadPorServicio (0.05s)
+=== RUN   TestCarreraUltimoEspacio
+--- PASS: TestCarreraUltimoEspacio (0.64s)
+=== RUN   TestCarreraMismoPaciente
+--- PASS: TestCarreraMismoPaciente (1.15s)
+=== RUN   TestCatalogo
+--- PASS: TestCatalogo (0.05s)
+=== RUN   TestDesactivarServicioInvalidaCache
+--- PASS: TestDesactivarServicioInvalidaCache (0.05s)
+=== RUN   TestCicloDeLaCita
+--- PASS: TestCicloDeLaCita (0.09s)
+=== RUN   TestDeadlockIntercambio
+--- PASS: TestDeadlockIntercambio (2.41s)
+=== RUN   TestErroresNoTumbanLaAPI
+--- PASS: TestErroresNoTumbanLaAPI (0.01s)
+=== RUN   TestIdentidad
+--- PASS: TestIdentidad (0.22s)
+=== RUN   TestKeycloakAdmin
+--- PASS: TestKeycloakAdmin (0.62s)
+=== RUN   TestPacientes
+--- PASS: TestPacientes (0.04s)
+=== RUN   TestHistorialDelPaciente
+--- PASS: TestHistorialDelPaciente (0.06s)
+=== RUN   TestBitacoraDeContacto
+--- PASS: TestBitacoraDeContacto (0.07s)
+=== RUN   TestNotaClinica
+--- PASS: TestNotaClinica (0.28s)
+=== RUN   TestCitasPorEstado
+--- PASS: TestCitasPorEstado (0.05s)
+=== RUN   TestAltaDeClinica
+--- PASS: TestAltaDeClinica (0.28s)
+=== RUN   TestGestionDeUsuarios
+--- PASS: TestGestionDeUsuarios (0.43s)
+=== RUN   TestHorarioYBloqueos
+--- PASS: TestHorarioYBloqueos (0.07s)
+=== RUN   TestDuracionInmutable
+--- PASS: TestDuracionInmutable (0.03s)
+=== RUN   TestReprogramarSolapandoConsigoMisma
+--- PASS: TestReprogramarSolapandoConsigoMisma (0.05s)
+PASS
+ok  	medicitas/api/pruebas	9.161s

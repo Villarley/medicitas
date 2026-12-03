@@ -1,0 +1,37 @@
+# Instalación limpia: make limpiar && make arrancar && make carga-inicial
+# 2026-12-03T05:56:12Z
+medicitas-airflow-init-1  Exited (0) About a minute ago
+medicitas-airflow-scheduler-1  Up About a minute (healthy)
+medicitas-airflow-webserver-1  Up About a minute (healthy)
+medicitas-analitica-db-1  Up 2 minutes (healthy)
+medicitas-api-1  Up About a minute (healthy)
+medicitas-datos-permisos-1  Exited (0) 2 minutes ago
+medicitas-db-1  Up 2 minutes (healthy)
+medicitas-hive-metastore-1  Up 2 minutes (healthy)
+medicitas-keycloak-1  Up 2 minutes (healthy)
+medicitas-redis-1  Up 2 minutes (healthy)
+medicitas-spark-thrift-1  Up About a minute (healthy)
+medicitas-superset-1  Up About a minute (healthy)
+medicitas-superset-redis-1  Up 2 minutes (healthy)
+
+## make carga-inicial
+docker compose exec -T airflow-scheduler python -m etl.cli ciclo --modo inicial
+Lote L20261203T055616_000000000000_000000006448: 6448 citas en (0, 6448]
+Staging A20261203T055626: {'leidos': 6448, 'validos': 6448, 'rechazados': 0, 'descartados': 0, 'aplicados': 6448, 'fuera_de_rango': 0, 'por_motivo': {}} particiones={'2026-10': 1342, '2026-11': 2828, '2026-12': 2278}
+Staging A20261203T055626 validado: 10 reglas
+Publicada A20261203T055626: particiones ['2026-10', '2026-11', '2026-12']
+Verificada A20261203T055626 desde Spark Thrift Server: 6448 citas en el warehouse
+APLICACION=A20261203T055626
+
+## make estado
+docker compose exec -T airflow-scheduler python -m etl.cli estado
+{
+  "checkpoint": {
+    "ultimo_seq": 6448,
+    "lote_id": "L20261203T055616_000000000000_000000006448",
+    "actualizado_en": "2026-12-03T05:56:26+00:00"
+  },
+  "pendientes": [],
+  "incompletos": [],
+  "aplicados": 1
+}
