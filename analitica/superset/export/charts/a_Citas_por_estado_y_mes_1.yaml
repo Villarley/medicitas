@@ -1,0 +1,28 @@
+slice_name: a) Citas por estado y mes
+description: null
+certified_by: null
+certification_details: null
+viz_type: echarts_timeseries_bar
+params:
+  datasource: 1__table
+  viz_type: echarts_timeseries_bar
+  adhoc_filters: []
+  row_limit: 10000
+  x_axis: mes_atencion
+  metrics:
+  - citas
+  groupby:
+  - estado
+  stack: Stack
+  show_legend: true
+  x_axis_title: "Mes de atenci\xF3n"
+  y_axis_title: Citas
+  show_value: true
+  x_axis_sort_asc: true
+  orientation: vertical
+  truncate_metric: true
+query_context: null
+cache_timeout: null
+uuid: ab31ffbc-e4e4-44ab-be9d-01c0cde98bb5
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

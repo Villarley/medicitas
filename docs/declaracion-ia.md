@@ -29,3 +29,20 @@ Decisiones de diseño que propuso la herramienta:
 
 - Una prueba de mutación: quitó el registro de bitácora de `GET /pacientes/{id}` y comprobó que `TestBitacoraDeContacto` falla.
 - La protección por triggers de la bitácora, a mano como superusuario.
+
+## Etapa 2
+
+Herramienta: Claude (Anthropic) en una sesión con acceso al repositorio y a un Docker Compose local.
+
+Qué hizo la herramienta, a partir del enunciado de la Etapa 2:
+
+1. Armó el plan de implementación (`docs/etapa2/PLAN.md`) y el reparto.
+2. Propuso y escribió la versión de cita y la función de corte en el OLTP (`db/init/06_etl_rol.sh`, `07_etapa2.sql`).
+3. Escribió el Compose de la capa analítica, las imágenes de Hive, Airflow y Superset y el script que configura Superset.
+4. Escribió los jobs PySpark (`analitica/etl`), el DAG, las consultas de los indicadores y las pruebas de `analitica/pruebas`.
+5. Armó el conjunto de control y calculó a mano `esperado.json`, con el cálculo escrito en `analitica/datos/control/README.md`.
+6. Redactó los documentos de `docs/etapa2`.
+
+Decisiones de diseño que propuso la herramienta: el corte por secuencia con `LOCK SHARE`, la publicación por cambio de ubicación de partición con diario y bandera, el bloqueo de consultas con `assert_true` en las vistas, el instante de creación para SCD2 y la política de cuarentena para dimensiones faltantes.
+
+Verificaciones (completar por el grupo): qué se revisó a mano, qué pruebas se corrieron y en qué máquina, qué se cambió de lo propuesto. El experimento de optimización (E2-12) lo hace Fabián; si usa la herramienta, lo declara acá.

@@ -1,0 +1,18 @@
+slice_name: "c) Tasa de cancelaci\xF3n"
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  datasource: 1__table
+  viz_type: big_number_total
+  adhoc_filters: []
+  row_limit: 10000
+  metric: tasa_cancelacion
+  subheader: canceladas / (reservadas + atendidas + ausentes + canceladas)
+  y_axis_format: .1%
+query_context: null
+cache_timeout: null
+uuid: e9e8d2a7-a8ef-402b-bb60-f774961356a8
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

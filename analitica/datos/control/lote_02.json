@@ -1,0 +1,247 @@
+{
+ "lote_id": "CTRL_02",
+ "ventana": [
+  100,
+  200
+ ],
+ "clinica": [
+  {
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "codigo": "control-uno",
+   "nombre": "Control Uno",
+   "zona_horaria": "America/Costa_Rica",
+   "activa": true
+  },
+  {
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "codigo": "control-dos",
+   "nombre": "Control Dos",
+   "zona_horaria": "America/Costa_Rica",
+   "activa": true
+  },
+  {
+   "clinica_id": "c1000000-0000-4000-8000-000000000003",
+   "codigo": "control-tres",
+   "nombre": "Control Tres",
+   "zona_horaria": "America/Bogota",
+   "activa": true
+  }
+ ],
+ "especialidad": [
+  {
+   "especialidad_id": "e1000000-0000-4000-8000-000000000001",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Medicina general"
+  },
+  {
+   "especialidad_id": "e1000000-0000-4000-8000-000000000002",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Odontología"
+  },
+  {
+   "especialidad_id": "e1000000-0000-4000-8000-000000000003",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "nombre": "Medicina general"
+  },
+  {
+   "especialidad_id": "e1000000-0000-4000-8000-000000000004",
+   "clinica_id": "c1000000-0000-4000-8000-000000000003",
+   "nombre": "Psicología"
+  },
+  {
+   "especialidad_id": "e1000000-0000-4000-8000-000000000005",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Pediatría"
+  }
+ ],
+ "servicio": [
+  {
+   "servicio_id": "b1000000-0000-4000-8000-000000000001",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Consulta general",
+   "duracion_min": 30,
+   "especialidad_id": "e1000000-0000-4000-8000-000000000001",
+   "activo": true
+  },
+  {
+   "servicio_id": "b1000000-0000-4000-8000-000000000002",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Limpieza dental",
+   "duracion_min": 45,
+   "especialidad_id": "e1000000-0000-4000-8000-000000000002",
+   "activo": true
+  },
+  {
+   "servicio_id": "b1000000-0000-4000-8000-000000000003",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "nombre": "Consulta general",
+   "duracion_min": 20,
+   "especialidad_id": "e1000000-0000-4000-8000-000000000003",
+   "activo": true
+  },
+  {
+   "servicio_id": "b1000000-0000-4000-8000-000000000004",
+   "clinica_id": "c1000000-0000-4000-8000-000000000003",
+   "nombre": "Sesión de psicoterapia",
+   "duracion_min": 50,
+   "especialidad_id": "e1000000-0000-4000-8000-000000000004",
+   "activo": true
+  }
+ ],
+ "profesional": [
+  {
+   "profesional_id": "a1000000-0000-4000-8000-000000000001",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Dra. Ana Uno",
+   "especialidad_id": "e1000000-0000-4000-8000-000000000005",
+   "activo": true,
+   "actualizado_en": "2026-10-15T00:00:00Z"
+  },
+  {
+   "profesional_id": "a1000000-0000-4000-8000-000000000002",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "nombre": "Dr. Bruno Dos",
+   "especialidad_id": "e1000000-0000-4000-8000-000000000002",
+   "activo": true,
+   "actualizado_en": "2026-09-01T00:00:00Z"
+  },
+  {
+   "profesional_id": "a1000000-0000-4000-8000-000000000003",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "nombre": "Dra. Carla Tres",
+   "especialidad_id": "e1000000-0000-4000-8000-000000000003",
+   "activo": true,
+   "actualizado_en": "2026-09-01T00:00:00Z"
+  },
+  {
+   "profesional_id": "a1000000-0000-4000-8000-000000000004",
+   "clinica_id": "c1000000-0000-4000-8000-000000000003",
+   "nombre": "Dr. Diego Cuatro",
+   "especialidad_id": "e1000000-0000-4000-8000-000000000004",
+   "activo": true,
+   "actualizado_en": "2026-09-01T00:00:00Z"
+  }
+ ],
+ "cita": [
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000004",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "profesional_id": "a1000000-0000-4000-8000-000000000002",
+   "servicio_id": "b1000000-0000-4000-8000-000000000002",
+   "inicio": "2026-10-20T16:00:00Z",
+   "fin": "2026-10-20T16:45:00Z",
+   "estado": "atendida",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-10T16:00:00Z",
+   "cerrada_en": "2026-10-20T16:00:00Z",
+   "version": 2,
+   "cambio_seq": 111,
+   "actualizado_en": "2026-10-10T16:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000006",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "profesional_id": "a1000000-0000-4000-8000-000000000001",
+   "servicio_id": "b1000000-0000-4000-8000-000000000001",
+   "inicio": "2026-10-23T15:00:00Z",
+   "fin": "2026-10-23T15:30:00Z",
+   "estado": "atendida",
+   "cita_origen_id": "d1000000-0000-4000-8000-000000000005",
+   "creada_en": "2026-10-12T15:00:00Z",
+   "cerrada_en": "2026-10-23T15:00:00Z",
+   "version": 2,
+   "cambio_seq": 112,
+   "actualizado_en": "2026-10-12T15:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000014",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "profesional_id": "a1000000-0000-4000-8000-000000000001",
+   "servicio_id": "b1000000-0000-4000-8000-000000000001",
+   "inicio": "2026-11-03T15:00:00Z",
+   "fin": "2026-11-03T15:30:00Z",
+   "estado": "reservada",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-20T15:00:00Z",
+   "cerrada_en": null,
+   "version": 1,
+   "cambio_seq": 113,
+   "actualizado_en": "2026-10-20T15:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000015",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "profesional_id": "a1000000-0000-4000-8000-000000000001",
+   "servicio_id": "b1000000-0000-4000-8000-000000000001",
+   "inicio": "2026-11-04T15:00:00Z",
+   "fin": "2026-11-04T15:30:00Z",
+   "estado": "cancelada",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-25T15:00:00Z",
+   "cerrada_en": "2026-10-30T15:00:00Z",
+   "version": 2,
+   "cambio_seq": 114,
+   "actualizado_en": "2026-10-25T15:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000009",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "profesional_id": "a1000000-0000-4000-8000-000000000003",
+   "servicio_id": "b1000000-0000-4000-8000-000000000003",
+   "inicio": "2026-10-08T14:00:00Z",
+   "fin": "2026-10-08T14:20:00Z",
+   "estado": "reservada",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-07T14:00:00Z",
+   "cerrada_en": null,
+   "version": 1,
+   "cambio_seq": 18,
+   "actualizado_en": "2026-10-07T14:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000002",
+   "clinica_id": "c1000000-0000-4000-8000-000000000001",
+   "profesional_id": "a1000000-0000-4000-8000-000000000001",
+   "servicio_id": "b1000000-0000-4000-8000-000000000001",
+   "inicio": "2026-10-06T15:00:00Z",
+   "fin": "2026-10-06T15:30:00Z",
+   "estado": "ausente",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-04T15:00:00Z",
+   "cerrada_en": "2026-10-06T15:00:00Z",
+   "version": 2,
+   "cambio_seq": 12,
+   "actualizado_en": "2026-10-04T15:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000105",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "profesional_id": "a1000000-0000-4000-8000-000000000003",
+   "servicio_id": "b1000000-0000-4000-8000-000000000003",
+   "inicio": "2026-10-17T14:00:00Z",
+   "fin": "2026-10-17T14:20:00Z",
+   "estado": "reservada",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-01T14:00:00Z",
+   "cerrada_en": null,
+   "version": 0,
+   "cambio_seq": 115,
+   "actualizado_en": "2026-10-01T14:00:00Z"
+  },
+  {
+   "cita_id": "d1000000-0000-4000-8000-000000000106",
+   "clinica_id": "c1000000-0000-4000-8000-000000000002",
+   "profesional_id": "a1000000-0000-4000-8000-000000000003",
+   "servicio_id": "b1000000-0000-4000-8000-000000000003",
+   "inicio": "no-es-fecha",
+   "fin": "2026-10-18T14:20:00Z",
+   "estado": "reservada",
+   "cita_origen_id": null,
+   "creada_en": "2026-10-01T14:00:00Z",
+   "cerrada_en": null,
+   "version": 1,
+   "cambio_seq": 116,
+   "actualizado_en": "2026-10-01T14:00:00Z"
+  }
+ ]
+}

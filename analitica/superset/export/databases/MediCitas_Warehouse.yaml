@@ -1,0 +1,15 @@
+database_name: MediCitas Warehouse
+sqlalchemy_uri: hive://superset@spark-thrift:10000/bi
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  engine_params:
+    connect_args: {}
+  allows_virtual_table_explore: false
+uuid: 0828f060-6c0d-4992-b2f9-75d82fdb3173
+version: 1.0.0

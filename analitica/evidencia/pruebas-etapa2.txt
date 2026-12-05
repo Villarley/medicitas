@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.11, pytest-8.3.4, pluggy-1.5.0 -- /home/airflow/.local/bin/python
+rootdir: /opt
+plugins: anyio-4.7.0, time-machine-2.16.0
+collecting ... collected 22 items
+
+../medicitas/pruebas/test_control.py::test_hechos_finales PASSED         [  4%]
+../medicitas/pruebas/test_control.py::test_cuarentena_y_orden PASSED     [  9%]
+../medicitas/pruebas/test_control.py::test_indicadores_spark_sql PASSED  [ 13%]
+../medicitas/pruebas/test_control.py::test_desglose_por_profesional PASSED [ 18%]
+../medicitas/pruebas/test_control.py::test_scd2_asociacion_historica PASSED [ 22%]
+../medicitas/pruebas/test_control.py::test_repetir_lote PASSED           [ 27%]
+../medicitas/pruebas/test_control.py::test_reprocesar_periodo PASSED     [ 31%]
+../medicitas/pruebas/test_ca4_recuperacion.py::test_extraccion_interrumpida_no_deja_lote_listo PASSED [ 36%]
+../medicitas/pruebas/test_ca4_recuperacion.py::test_falla_antes_del_checkpoint_se_relee_sin_duplicar PASSED [ 40%]
+../medicitas/pruebas/test_ca4_recuperacion.py::test_publicacion_interrumpida_bloquea_y_se_completa PASSED [ 45%]
+../medicitas/pruebas/test_ca4_recuperacion.py::test_publicacion_interrumpida_sin_archivos_se_revierte PASSED [ 50%]
+../medicitas/pruebas/test_ca4_recuperacion.py::test_corte_espera_transacciones_en_curso_y_no_deja_huecos PASSED [ 54%]
+../medicitas/pruebas/test_ca2_recorrido.py::test_crear_y_cancelar_llega_al_warehouse_y_a_superset PASSED [ 59%]
+../medicitas/pruebas/test_ca2_recorrido.py::test_reprogramacion_concilia_identidades PASSED [ 63%]
+../medicitas/pruebas/test_ca2_recorrido.py::test_dag_sin_cambios_omite_los_pasos_siguientes PASSED [ 68%]
+../medicitas/pruebas/test_ca6_superset.py::test_metricas_superset_igual_a_spark_sql PASSED [ 72%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_cada_clinica_ve_solo_lo_suyo PASSED [ 77%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_filtro_manipulado_no_revela_otra_clinica PASSED [ 81%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_la_cache_no_cruza_clinicas PASSED [ 86%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_muestras_del_dataset_respetan_rls PASSED [ 90%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_cuenta_de_clinica_sin_permisos_administrativos PASSED [ 95%]
+../medicitas/pruebas/test_ca7_aislamiento.py::test_dashboard_visible_y_graficos_con_datos_propios PASSED [100%]
+
+======================= 22 passed in 1159.65s (0:19:19) ========================

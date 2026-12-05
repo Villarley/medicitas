@@ -1,0 +1,457 @@
+dashboard_title: "MediCitas \xB7 Indicadores de citas"
+description: null
+css: null
+slug: medicitas-indicadores
+certified_by: null
+certification_details: null
+published: true
+uuid: 5827f712-398d-485c-81f0-1cd6348eae3d
+position:
+  DASHBOARD_VERSION_KEY: v2
+  ROOT_ID:
+    type: ROOT
+    id: ROOT_ID
+    children:
+    - GRID_ID
+  GRID_ID:
+    type: GRID
+    id: GRID_ID
+    children:
+    - ROW-0
+    - ROW-1
+    - ROW-2
+    - ROW-3
+    - ROW-4
+    - ROW-N-74BNTRHU
+    parents:
+    - ROOT_ID
+  HEADER_ID:
+    id: HEADER_ID
+    type: HEADER
+    meta:
+      text: "MediCitas \xB7 Indicadores de citas"
+  ROW-0:
+    type: ROW
+    id: ROW-0
+    children:
+    - CHART-9
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-9:
+    type: CHART
+    id: CHART-9
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-0
+    meta:
+      chartId: 9
+      width: 12
+      height: 25
+      sliceName: "\xDAltima carga completada"
+  ROW-1:
+    type: ROW
+    id: ROW-1
+    children:
+    - CHART-1
+    - CHART-2
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-1:
+    type: CHART
+    id: CHART-1
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-1
+    meta:
+      chartId: 1
+      width: 6
+      height: 50
+      sliceName: a) Citas por estado y mes
+  CHART-2:
+    type: CHART
+    id: CHART-2
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-1
+    meta:
+      chartId: 2
+      width: 6
+      height: 50
+      sliceName: a) Citas por estado (tabla)
+  ROW-2:
+    type: ROW
+    id: ROW-2
+    children:
+    - CHART-3
+    - CHART-4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-3:
+    type: CHART
+    id: CHART-3
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-2
+    meta:
+      chartId: 3
+      width: 6
+      height: 50
+      sliceName: b) Tasa de ausentismo
+  CHART-4:
+    type: CHART
+    id: CHART-4
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-2
+    meta:
+      chartId: 4
+      width: 6
+      height: 50
+      sliceName: b) Ausentismo por profesional
+  ROW-3:
+    type: ROW
+    id: ROW-3
+    children:
+    - CHART-5
+    - CHART-6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-5:
+    type: CHART
+    id: CHART-5
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+    meta:
+      chartId: 5
+      width: 6
+      height: 50
+      sliceName: "c) Tasa de cancelaci\xF3n"
+  CHART-6:
+    type: CHART
+    id: CHART-6
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-3
+    meta:
+      chartId: 6
+      width: 6
+      height: 50
+      sliceName: "c) Cancelaci\xF3n por servicio"
+  ROW-4:
+    type: ROW
+    id: ROW-4
+    children:
+    - CHART-7
+    - CHART-8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    meta:
+      background: BACKGROUND_TRANSPARENT
+  CHART-7:
+    type: CHART
+    id: CHART-7
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4
+    meta:
+      chartId: 7
+      width: 6
+      height: 50
+      sliceName: "d) Anticipaci\xF3n promedio (horas)"
+  CHART-8:
+    type: CHART
+    id: CHART-8
+    children: []
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4
+    meta:
+      chartId: 8
+      width: 6
+      height: 50
+      sliceName: "d) Anticipaci\xF3n por profesional y servicio"
+  ROW-N-74BNTRHU:
+    children:
+    - CHART-Z950AL3G
+    - CHART-GL59RMCY
+    - CHART-2YB8UWCI
+    - CHART-RYEZWT4F
+    - CHART-M6YETLYV
+    - CHART-H5FF0RVV
+    - CHART-KQA7EI5S
+    - CHART-DBNSGM02
+    - CHART-T2P0HNXZ
+    id: ROW-N-74BNTRHU
+    meta:
+      '0': ROOT_ID
+      background: BACKGROUND_TRANSPARENT
+    type: ROW
+    parents:
+    - ROOT_ID
+    - GRID_ID
+  CHART-Z950AL3G:
+    children: []
+    id: CHART-Z950AL3G
+    meta:
+      chartId: 8
+      height: 50
+      sliceName: "d) Anticipaci\xF3n por profesional y servicio"
+      uuid: 84c669cf-39a3-4060-a399-1dac9bb6c4bb
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-GL59RMCY:
+    children: []
+    id: CHART-GL59RMCY
+    meta:
+      chartId: 4
+      height: 50
+      sliceName: b) Ausentismo por profesional
+      uuid: d9c0c2b4-9355-4242-b4df-9b5fde6209ae
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-2YB8UWCI:
+    children: []
+    id: CHART-2YB8UWCI
+    meta:
+      chartId: 3
+      height: 50
+      sliceName: b) Tasa de ausentismo
+      uuid: 2d99a3d5-5c79-47f9-b12a-6af0226821c8
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-RYEZWT4F:
+    children: []
+    id: CHART-RYEZWT4F
+    meta:
+      chartId: 9
+      height: 50
+      sliceName: "\xDAltima carga completada"
+      uuid: 9561c9b4-70b3-49a7-b501-0a7dffaf61fd
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-M6YETLYV:
+    children: []
+    id: CHART-M6YETLYV
+    meta:
+      chartId: 7
+      height: 50
+      sliceName: "d) Anticipaci\xF3n promedio (horas)"
+      uuid: 50967849-924f-4e3e-a6ea-a0391861d450
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-H5FF0RVV:
+    children: []
+    id: CHART-H5FF0RVV
+    meta:
+      chartId: 1
+      height: 50
+      sliceName: a) Citas por estado y mes
+      uuid: ab31ffbc-e4e4-44ab-be9d-01c0cde98bb5
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-KQA7EI5S:
+    children: []
+    id: CHART-KQA7EI5S
+    meta:
+      chartId: 2
+      height: 50
+      sliceName: a) Citas por estado (tabla)
+      uuid: 14fa3152-eb06-46ac-834b-2deae73eaa42
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-DBNSGM02:
+    children: []
+    id: CHART-DBNSGM02
+    meta:
+      chartId: 5
+      height: 50
+      sliceName: "c) Tasa de cancelaci\xF3n"
+      uuid: e9e8d2a7-a8ef-402b-bb60-f774961356a8
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+  CHART-T2P0HNXZ:
+    children: []
+    id: CHART-T2P0HNXZ
+    meta:
+      chartId: 6
+      height: 50
+      sliceName: "c) Cancelaci\xF3n por servicio"
+      uuid: a9a48ddb-2090-42e8-80b7-d2de4b1e31a7
+      width: 4
+    type: CHART
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-N-74BNTRHU
+metadata:
+  native_filter_configuration:
+  - id: NATIVE_FILTER-clinica
+    name: "Cl\xEDnica"
+    filterType: filter_select
+    type: NATIVE_FILTER
+    targets:
+    - column:
+        name: clinica_codigo
+      datasetUuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    description: ''
+  - id: NATIVE_FILTER-periodo
+    name: "Mes de atenci\xF3n"
+    filterType: filter_select
+    type: NATIVE_FILTER
+    targets:
+    - column:
+        name: mes_atencion
+      datasetUuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 9
+    description: ''
+  - id: NATIVE_FILTER-profesional
+    name: Profesional
+    filterType: filter_select
+    type: NATIVE_FILTER
+    targets:
+    - column:
+        name: profesional
+      datasetUuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 9
+    description: ''
+  - id: NATIVE_FILTER-servicio
+    name: Servicio
+    filterType: filter_select
+    type: NATIVE_FILTER
+    targets:
+    - column:
+        name: servicio
+      datasetUuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    controlValues:
+      multiSelect: true
+      enableEmptyFilter: false
+      defaultToFirstItem: false
+      inverseSelection: false
+      searchAllOptions: false
+    cascadeParentIds: []
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded:
+      - 9
+    description: ''
+  color_scheme: supersetColors
+  refresh_frequency: 0
+  cross_filters_enabled: false
+  timed_refresh_immune_slices: []
+  expanded_slices: {}
+  default_filters: '{}'
+  chart_configuration: {}
+version: 1.0.0

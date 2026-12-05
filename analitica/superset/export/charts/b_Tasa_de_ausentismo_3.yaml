@@ -1,0 +1,18 @@
+slice_name: b) Tasa de ausentismo
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  datasource: 1__table
+  viz_type: big_number_total
+  adhoc_filters: []
+  row_limit: 10000
+  metric: tasa_ausentismo
+  subheader: ausentes / (atendidas + ausentes)
+  y_axis_format: .1%
+query_context: null
+cache_timeout: null
+uuid: 2d99a3d5-5c79-47f9-b12a-6af0226821c8
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9

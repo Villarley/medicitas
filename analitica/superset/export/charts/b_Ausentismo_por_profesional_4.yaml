@@ -1,0 +1,25 @@
+slice_name: b) Ausentismo por profesional
+description: null
+certified_by: null
+certification_details: null
+viz_type: table
+params:
+  datasource: 1__table
+  viz_type: table
+  adhoc_filters: []
+  row_limit: 10000
+  query_mode: aggregate
+  groupby:
+  - profesional
+  metrics:
+  - atendidas
+  - ausentes
+  - tasa_ausentismo
+  show_totals: true
+  timeseries_limit_metric: tasa_ausentismo
+  order_desc: true
+query_context: null
+cache_timeout: null
+uuid: d9c0c2b4-9355-4242-b4df-9b5fde6209ae
+version: 1.0.0
+dataset_uuid: 5c1bfe46-92d9-4b68-a4e6-a4fa2bc3eef9
