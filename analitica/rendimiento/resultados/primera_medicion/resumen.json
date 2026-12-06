@@ -1,0 +1,63 @@
+{
+  "entorno": "rendimiento",
+  "clinica": "rend-01",
+  "periodo": [
+    "2025-06-01",
+    "2025-06-30"
+  ],
+  "corridas": 5,
+  "spark": "3.5.3",
+  "master": "local[2]",
+  "memoria_driver": "1g",
+  "nucleos_visibles": 10,
+  "plataforma": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.36",
+  "filas_hechos": 2000000,
+  "particiones_hechos": 36,
+  "resultado_total": [
+    "total",
+    "Todas",
+    "908",
+    "7059",
+    "0.12863011758039383"
+  ],
+  "mismo_resultado": true,
+  "variantes": {
+    "A": {
+      "tiempos": [
+        0.4564,
+        0.2898,
+        0.2002,
+        0.1766,
+        0.1753
+      ],
+      "mediana": 0.2002,
+      "media": 0.2597,
+      "desviacion": 0.1195,
+      "min": 0.1753,
+      "max": 0.4564,
+      "archivos": 36,
+      "particiones": 36,
+      "bytes": 51845706,
+      "filas": 2000000
+    },
+    "B": {
+      "tiempos": [
+        0.1738,
+        0.1711,
+        0.2132,
+        0.1531,
+        0.1416
+      ],
+      "mediana": 0.1711,
+      "media": 0.1706,
+      "desviacion": 0.0273,
+      "min": 0.1416,
+      "max": 0.2132,
+      "archivos": 1,
+      "particiones": 1,
+      "bytes": 1424343,
+      "filas": 54700
+    }
+  },
+  "mejora_mediana": 1.17
+}

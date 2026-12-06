@@ -1,0 +1,78 @@
+/opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 13:53:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+calentamiento 1 A: 1.408 s
+calentamiento 1 B: 0.238 s
+calentamiento 2 A: 0.328 s
+calentamiento 2 B: 0.202 s
+calentamiento 3 A: 0.264 s
+calentamiento 3 B: 0.175 s
+A corrida 1: 0.190 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 1: 0.190 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 2: 0.152 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 2: 0.198 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 3: 0.208 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 3: 0.118 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 4: 0.175 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 4: 0.233 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 5: 0.160 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 5: 0.121 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 6: 0.124 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 6: 0.154 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 7: 0.159 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 7: 0.137 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 8: 0.112 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 8: 0.143 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 9: 0.144 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 9: 0.114 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 10: 0.116 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 10: 0.137 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+{
+  "A": {
+    "tiempos": [
+      0.19,
+      0.1981,
+      0.2078,
+      0.2331,
+      0.1601,
+      0.1538,
+      0.1591,
+      0.1431,
+      0.144,
+      0.1369
+    ],
+    "mediana": 0.1596,
+    "media": 0.1726,
+    "desviacion": 0.0325,
+    "min": 0.1369,
+    "max": 0.2331,
+    "archivos": 36,
+    "particiones": 36,
+    "bytes": 51845706,
+    "filas": 2000000
+  },
+  "B": {
+    "tiempos": [
+      0.1898,
+      0.1522,
+      0.1183,
+      0.1752,
+      0.1206,
+      0.1236,
+      0.1373,
+      0.112,
+      0.1143,
+      0.1161
+    ],
+    "mediana": 0.1221,
+    "media": 0.1359,
+    "desviacion": 0.0276,
+    "min": 0.112,
+    "max": 0.1898,
+    "archivos": 1,
+    "particiones": 1,
+    "bytes": 1424343,
+    "filas": 54700
+  }
+}

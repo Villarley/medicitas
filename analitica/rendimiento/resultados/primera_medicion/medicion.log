@@ -1,0 +1,54 @@
+/opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 13:53:31 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+calentamiento A: 1.602 s
+calentamiento B: 0.292 s
+A corrida 1: 0.456 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 1: 0.174 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 2: 0.171 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 2: 0.290 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 3: 0.200 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 3: 0.213 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+B corrida 4: 0.153 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+A corrida 4: 0.177 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+A corrida 5: 0.175 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 36, 'particiones': 36, 'bytes': 51845706, 'filas': 2000000}
+B corrida 5: 0.142 s  {'tabla': 'spark_catalog.analitica_rendimiento.hechos_cita', 'archivos': 1, 'particiones': 1, 'bytes': 1424343, 'filas': 54700}
+{
+  "A": {
+    "tiempos": [
+      0.4564,
+      0.2898,
+      0.2002,
+      0.1766,
+      0.1753
+    ],
+    "mediana": 0.2002,
+    "media": 0.2597,
+    "desviacion": 0.1195,
+    "min": 0.1753,
+    "max": 0.4564,
+    "archivos": 36,
+    "particiones": 36,
+    "bytes": 51845706,
+    "filas": 2000000
+  },
+  "B": {
+    "tiempos": [
+      0.1738,
+      0.1711,
+      0.2132,
+      0.1531,
+      0.1416
+    ],
+    "mediana": 0.1711,
+    "media": 0.1706,
+    "desviacion": 0.0273,
+    "min": 0.1416,
+    "max": 0.2132,
+    "archivos": 1,
+    "particiones": 1,
+    "bytes": 1424343,
+    "filas": 54700
+  }
+}

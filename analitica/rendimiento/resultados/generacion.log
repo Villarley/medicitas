@@ -1,0 +1,11 @@
+/opt/spark/bin/load-spark-env.sh: line 68: ps: command not found
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 07:12:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+/opt/spark/python/pyspark/sql/catalog.py:749: FutureWarning: `dbName` has been deprecated since Spark 3.4 and might be removed in a future version. Use tableExists(`dbName.tableName`) instead.
+  warnings.warn(
+26/12/05 07:12:14 WARN SessionState: METASTORE_FILTER_HOOK will be ignored, since hive.security.authorization.manager is set to instance of HiveAuthorizerFactory.
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                /opt/spark/python/pyspark/sql/catalog.py:749: FutureWarning: `dbName` has been deprecated since Spark 3.4 and might be removed in a future version. Use tableExists(`dbName.tableName`) instead.
+  warnings.warn(
+[Stage 8:>                                                          (0 + 1) / 1]                                                                                [Stage 12:>                                                         (0 + 1) / 1]                                                                                [Stage 33:>                                                         (0 + 1) / 1]                                                                                Lote REND_s2026_n2000000_m36 en rendimiento: {'clinica': 6, 'especialidad': 24, 'servicio': 30, 'profesional': 48, 'cita': 2000000}
+docker compose exec -T -e SPARK_ETL_MEMORIA=3g airflow-scheduler python     3  0.06s user 0.05s system 0% cpu 29.170 total

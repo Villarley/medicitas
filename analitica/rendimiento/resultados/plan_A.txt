@@ -1,0 +1,192 @@
+== Physical Plan ==
+AdaptiveSparkPlan (32)
++- Sort (31)
+   +- Exchange (30)
+      +- HashAggregate (29)
+         +- Exchange (28)
+            +- HashAggregate (27)
+               +- Expand (26)
+                  +- Project (25)
+                     +- BroadcastHashJoin Inner BuildRight (24)
+                        :- Project (19)
+                        :  +- BroadcastHashJoin Inner BuildRight (18)
+                        :     :- Project (14)
+                        :     :  +- BroadcastHashJoin Inner BuildRight (13)
+                        :     :     :- Project (9)
+                        :     :     :  +- BroadcastHashJoin Inner BuildRight (8)
+                        :     :     :     :- Project (3)
+                        :     :     :     :  +- Filter (2)
+                        :     :     :     :     +- Scan parquet spark_catalog.analitica_rendimiento.hechos_cita (1)
+                        :     :     :     +- BroadcastExchange (7)
+                        :     :     :        +- Project (6)
+                        :     :     :           +- Filter (5)
+                        :     :     :              +- Scan parquet spark_catalog.analitica_rendimiento.dim_clinica (4)
+                        :     :     +- BroadcastExchange (12)
+                        :     :        +- Filter (11)
+                        :     :           +- Scan parquet spark_catalog.analitica_rendimiento.dim_profesional (10)
+                        :     +- BroadcastExchange (17)
+                        :        +- Filter (16)
+                        :           +- Scan parquet spark_catalog.analitica_rendimiento.dim_servicio (15)
+                        +- BroadcastExchange (23)
+                           +- Project (22)
+                              +- Filter (21)
+                                 +- Scan parquet spark_catalog.analitica_rendimiento.dim_fecha (20)
+
+
+(1) Scan parquet spark_catalog.analitica_rendimiento.hechos_cita
+Output [6]: [clinica_sk#11, profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16, mes_atencion#30]
+Batched: true
+Location: CatalogFileIndex [file:/data/pruebas/rendimiento/warehouse/analitica_rendimiento.db/hechos_cita]
+PushedFilters: [IsNotNull(clinica_sk), IsNotNull(profesional_sk), IsNotNull(servicio_sk), IsNotNull(fecha_atencion_sk)]
+ReadSchema: struct<clinica_sk:int,profesional_sk:int,servicio_sk:int,fecha_atencion_sk:int,estado:string>
+
+(2) Filter
+Input [6]: [clinica_sk#11, profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16, mes_atencion#30]
+Condition : (((isnotnull(clinica_sk#11) AND isnotnull(profesional_sk#12)) AND isnotnull(servicio_sk#13)) AND isnotnull(fecha_atencion_sk#15))
+
+(3) Project
+Output [5]: [clinica_sk#11, profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16]
+Input [6]: [clinica_sk#11, profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16, mes_atencion#30]
+
+(4) Scan parquet spark_catalog.analitica_rendimiento.dim_clinica
+Output [2]: [clinica_sk#31, codigo#33]
+Batched: true
+Location: InMemoryFileIndex [file:/data/pruebas/rendimiento/warehouse/analitica_rendimiento.db/dim_clinica/v_A20261205T071241]
+PushedFilters: [IsNotNull(codigo), EqualTo(codigo,rend-01), IsNotNull(clinica_sk)]
+ReadSchema: struct<clinica_sk:int,codigo:string>
+
+(5) Filter
+Input [2]: [clinica_sk#31, codigo#33]
+Condition : ((isnotnull(codigo#33) AND (codigo#33 = rend-01)) AND isnotnull(clinica_sk#31))
+
+(6) Project
+Output [1]: [clinica_sk#31]
+Input [2]: [clinica_sk#31, codigo#33]
+
+(7) BroadcastExchange
+Input [1]: [clinica_sk#31]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=100]
+
+(8) BroadcastHashJoin
+Left keys [1]: [clinica_sk#11]
+Right keys [1]: [clinica_sk#31]
+Join type: Inner
+Join condition: None
+
+(9) Project
+Output [4]: [profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16]
+Input [6]: [clinica_sk#11, profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16, clinica_sk#31]
+
+(10) Scan parquet spark_catalog.analitica_rendimiento.dim_profesional
+Output [2]: [profesional_sk#37, nombre#40]
+Batched: true
+Location: InMemoryFileIndex [file:/data/pruebas/rendimiento/warehouse/analitica_rendimiento.db/dim_profesional/v_A20261205T071241]
+PushedFilters: [IsNotNull(profesional_sk)]
+ReadSchema: struct<profesional_sk:int,nombre:string>
+
+(11) Filter
+Input [2]: [profesional_sk#37, nombre#40]
+Condition : isnotnull(profesional_sk#37)
+
+(12) BroadcastExchange
+Input [2]: [profesional_sk#37, nombre#40]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=104]
+
+(13) BroadcastHashJoin
+Left keys [1]: [profesional_sk#12]
+Right keys [1]: [profesional_sk#37]
+Join type: Inner
+Join condition: None
+
+(14) Project
+Output [4]: [servicio_sk#13, fecha_atencion_sk#15, estado#16, nombre#40]
+Input [6]: [profesional_sk#12, servicio_sk#13, fecha_atencion_sk#15, estado#16, profesional_sk#37, nombre#40]
+
+(15) Scan parquet spark_catalog.analitica_rendimiento.dim_servicio
+Output [2]: [servicio_sk#48, nombre#51]
+Batched: true
+Location: InMemoryFileIndex [file:/data/pruebas/rendimiento/warehouse/analitica_rendimiento.db/dim_servicio/v_A20261205T071241]
+PushedFilters: [IsNotNull(servicio_sk)]
+ReadSchema: struct<servicio_sk:int,nombre:string>
+
+(16) Filter
+Input [2]: [servicio_sk#48, nombre#51]
+Condition : isnotnull(servicio_sk#48)
+
+(17) BroadcastExchange
+Input [2]: [servicio_sk#48, nombre#51]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=108]
+
+(18) BroadcastHashJoin
+Left keys [1]: [servicio_sk#13]
+Right keys [1]: [servicio_sk#48]
+Join type: Inner
+Join condition: None
+
+(19) Project
+Output [4]: [fecha_atencion_sk#15, estado#16, nombre#40, nombre#51]
+Input [6]: [servicio_sk#13, fecha_atencion_sk#15, estado#16, nombre#40, servicio_sk#48, nombre#51]
+
+(20) Scan parquet spark_catalog.analitica_rendimiento.dim_fecha
+Output [2]: [fecha_sk#55, fecha#56]
+Batched: true
+Location: InMemoryFileIndex [file:/data/pruebas/rendimiento/warehouse/analitica_rendimiento.db/dim_fecha/v_1]
+PushedFilters: [IsNotNull(fecha), GreaterThanOrEqual(fecha,2025-06-01), LessThanOrEqual(fecha,2025-06-30), IsNotNull(fecha_sk)]
+ReadSchema: struct<fecha_sk:int,fecha:date>
+
+(21) Filter
+Input [2]: [fecha_sk#55, fecha#56]
+Condition : (((isnotnull(fecha#56) AND (fecha#56 >= 2025-06-01)) AND (fecha#56 <= 2025-06-30)) AND isnotnull(fecha_sk#55))
+
+(22) Project
+Output [1]: [fecha_sk#55]
+Input [2]: [fecha_sk#55, fecha#56]
+
+(23) BroadcastExchange
+Input [1]: [fecha_sk#55]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=112]
+
+(24) BroadcastHashJoin
+Left keys [1]: [fecha_atencion_sk#15]
+Right keys [1]: [fecha_sk#55]
+Join type: Inner
+Join condition: None
+
+(25) Project
+Output [3]: [estado#16, nombre#40, nombre#51]
+Input [5]: [fecha_atencion_sk#15, estado#16, nombre#40, nombre#51, fecha_sk#55]
+
+(26) Expand
+Input [3]: [estado#16, nombre#40, nombre#51]
+Arguments: [[estado#16, null, null, 3], [estado#16, nombre#40, null, 1], [estado#16, null, nombre#51, 2]], [estado#16, nombre#77, nombre#78, spark_grouping_id#76L]
+
+(27) HashAggregate
+Input [4]: [estado#16, nombre#77, nombre#78, spark_grouping_id#76L]
+Keys [3]: [nombre#77, nombre#78, spark_grouping_id#76L]
+Functions [2]: [partial_sum(CASE WHEN (estado#16 = ausente) THEN 1 ELSE 0 END), partial_sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [sum#81L, sum#82L]
+Results [5]: [nombre#77, nombre#78, spark_grouping_id#76L, sum#83L, sum#84L]
+
+(28) Exchange
+Input [5]: [nombre#77, nombre#78, spark_grouping_id#76L, sum#83L, sum#84L]
+Arguments: hashpartitioning(nombre#77, nombre#78, spark_grouping_id#76L, 8), ENSURE_REQUIREMENTS, [plan_id=118]
+
+(29) HashAggregate
+Input [5]: [nombre#77, nombre#78, spark_grouping_id#76L, sum#83L, sum#84L]
+Keys [3]: [nombre#77, nombre#78, spark_grouping_id#76L]
+Functions [2]: [sum(CASE WHEN (estado#16 = ausente) THEN 1 ELSE 0 END), sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [sum(CASE WHEN (estado#16 = ausente) THEN 1 ELSE 0 END)#65L, sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)#66L]
+Results [5]: [CASE WHEN (cast((shiftright(spark_grouping_id#76L, 1) & 1) as tinyint) = 0) THEN profesional WHEN (cast((shiftright(spark_grouping_id#76L, 0) & 1) as tinyint) = 0) THEN servicio ELSE total END AS nivel#0, coalesce(nombre#77, nombre#78, Todas) AS grupo#1, sum(CASE WHEN (estado#16 = ausente) THEN 1 ELSE 0 END)#65L AS ausentes#2L, sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)#66L AS con_desenlace#3L, (cast(sum(CASE WHEN (estado#16 = ausente) THEN 1 ELSE 0 END)#65L as double) / if ((sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)#66L = 0)) null else cast(sum(CASE WHEN estado#16 IN (atendida,ausente) THEN 1 ELSE 0 END)#66L as double)) AS tasa_ausentismo#4]
+
+(30) Exchange
+Input [5]: [nivel#0, grupo#1, ausentes#2L, con_desenlace#3L, tasa_ausentismo#4]
+Arguments: rangepartitioning(nivel#0 ASC NULLS FIRST, grupo#1 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=121]
+
+(31) Sort
+Input [5]: [nivel#0, grupo#1, ausentes#2L, con_desenlace#3L, tasa_ausentismo#4]
+Arguments: [nivel#0 ASC NULLS FIRST, grupo#1 ASC NULLS FIRST], true, 0
+
+(32) AdaptiveSparkPlan
+Output [5]: [nivel#0, grupo#1, ausentes#2L, con_desenlace#3L, tasa_ausentismo#4]
+Arguments: isFinalPlan=false
+
