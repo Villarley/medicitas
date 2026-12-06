@@ -6,7 +6,7 @@ tags: [etapa2, plan]
 
 Documento para ponerse al día rápido: qué es el proyecto, qué se pidió, qué está hecho, dónde está cada cosa y qué falta. Sirve para leerlo antes de revisar el código o para cargarlo como contexto en otra herramienta.
 
-Actualizado: 3 de diciembre de 2026.
+Actualizado: 6 de diciembre de 2026.
 
 ## 1. Datos generales
 
@@ -15,8 +15,9 @@ Actualizado: 3 de diciembre de 2026.
 | Curso | Bases de Datos II (IC-4302), TEC, prof. Kenneth Obando |
 | Grupo | Santiago Villarreal y Fabián Sánchez (grupo de dos) |
 | Repositorio | https://github.com/Villarley/medicitas (el mismo de la Etapa 1) |
-| Rama de trabajo | `etapa2-olap` (main queda con la Etapa 1) |
-| Versión de la Etapa 1 | commit `0374fcf`, tag `etapa-1` (falta subirlo) |
+| Rama de trabajo | `etapa2-olap`, ya integrada en `main` |
+| Versión de la Etapa 1 | commit `0374fcf`, tag `etapa-1` |
+| Versión de la Etapa 2 | tag `etapa-2` |
 | Enunciado | `PY-Etapa2-OLAP.pdf` |
 
 ## 2. Qué es MediCitas
@@ -143,7 +144,7 @@ Claves en `.env`. Recomendado: 8 GB para Docker.
 | E2-1 a E2-11 y SCD2 | Hecho y probado desde una instalación limpia |
 | Pruebas | Etapa 1 completa, 22 pruebas de la Etapa 2 y CA1 pasando |
 | E2-12 (optimización) | Hecho. Poda de particiones en los indicadores, 1,31 veces en la mediana; informe en [optimizacion.md](optimizacion.md) |
-| Tag `etapa-1` | Creado en local sobre `0374fcf`; falta `git push origin etapa-1` |
+| Tags | `etapa-1` sobre `0374fcf` y `etapa-2` sobre la entrega, los dos en GitHub |
 | Video (hasta 10 min) | Grabado: `video-demo-etapa-2.mp4` en la raíz del repositorio |
 | Declaración de IA | Completa, con las verificaciones del grupo |
 | Compose base del profe | No lo tenemos; se armó uno propio con las mismas piezas |

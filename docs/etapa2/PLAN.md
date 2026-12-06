@@ -177,7 +177,6 @@ Fabián trabaja en su propia rama (`fabian/optimizacion`) y abre PR contra `etap
 
 - Fechas de entrega y defensa (Discord). Cuando estén, van a Todoist.
 - Confirmar si el profe ya publicó su Compose base.
-- Video de hasta 10 minutos y declaración de IA.
 
 ## 9. Estado al 3 de diciembre (primera noche)
 
@@ -185,7 +184,7 @@ Fabián trabaja en su propia rama (`fabian/optimizacion`) y abre PR contra `etap
 |---|---|
 | E2-1 a E2-11, SCD2 | Implementado y probado en la pila local (ver [pruebas.md](pruebas.md)) |
 | E2-12 | Hecho ([optimizacion.md](optimizacion.md), scripts y resultados en `analitica/rendimiento/`) |
-| Tag `etapa-1` | Creado en local; falta subirlo |
+| Tags | `etapa-1` y `etapa-2` subidos |
 | Video, declaración de IA final | Hecho |
 
 ## Relacionado

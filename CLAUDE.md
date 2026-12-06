@@ -74,4 +74,4 @@ Consolas: Superset http://localhost:8088, Airflow http://localhost:8081, Spark S
 
 ## Pendientes conocidos
 
-Ver la tabla de estado en [docs/etapa2/CONTEXTO.md](docs/etapa2/CONTEXTO.md): subir el tag `etapa-1`.
+Ninguno en el código. Fechas de entrega y defensa en la tabla de estado de [docs/etapa2/CONTEXTO.md](docs/etapa2/CONTEXTO.md).
