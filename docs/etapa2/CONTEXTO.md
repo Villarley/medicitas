@@ -144,7 +144,7 @@ Claves en `.env`. Recomendado: 8 GB para Docker.
 | Pruebas | Etapa 1 completa, 22 pruebas de la Etapa 2 y CA1 pasando |
 | E2-12 (optimización) | Hecho. Poda de particiones en los indicadores, 1,31 veces en la mediana; informe en [optimizacion.md](optimizacion.md) |
 | Tag `etapa-1` | Creado en local sobre `0374fcf`; falta `git push origin etapa-1` |
-| Video (hasta 10 min) | Grabado: `video-demo-etapa-2.mp4` en la raíz del repositorio; guion en [video.md](video.md) |
+| Video (hasta 10 min) | Grabado: `video-demo-etapa-2.mp4` en la raíz del repositorio |
 | Declaración de IA | Completa, con las verificaciones del grupo |
 | Compose base del profe | No lo tenemos; se armó uno propio con las mismas piezas |
 | Fechas de entrega y defensa | Por confirmar en Discord |
@@ -164,6 +164,5 @@ Commits sin coautoría de IA; el uso de IA se declara en [declaracion-ia.md](../
 - [Plan de la Etapa 2](PLAN.md)
 - [Arquitectura](arquitectura.md)
 - [Pruebas de la Etapa 2](pruebas.md)
-- [Guion del video](video.md)
 - [Declaración de uso de IA](../declaracion-ia.md)
 - [Inicio](../Inicio.md)

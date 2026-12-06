@@ -42,7 +42,7 @@ Verificación y medición:
 
 ## Entrega
 
-- [Guion del video](etapa2/video.md)
+- [Video de la Etapa 2](../video-demo-etapa-2.mp4)
 - [Declaración de uso de IA](declaracion-ia.md)
 - Contexto para asistentes de IA: [CLAUDE.md](../CLAUDE.md), [api](../api/CLAUDE.md), [db](../db/CLAUDE.md), [analitica](../analitica/CLAUDE.md)
 

@@ -2,7 +2,7 @@
   "info": {
     "name": "MediCitas: pasos del video (Etapa 2)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Peticiones del guion del video (docs/etapa2/video.md), en el orden en que se muestran. Primero enviar el token. Las reservas buscan solas el servicio, el espacio libre y el paciente si todavía no están; la carpeta 0 sirve para verlos antes. Los pasos que no tienen API (psql, cortar la publicación, recuperar) siguen en la terminal."
+    "description": "Peticiones del recorrido del video, en el orden en que se muestran. Primero enviar el token. Las reservas buscan solas el servicio, el espacio libre y el paciente si todavía no están; la carpeta 0 sirve para verlos antes. Los pasos que no tienen API (psql, cortar la publicación, recuperar) siguen en la terminal."
   },
   "auth": {
     "type": "bearer",

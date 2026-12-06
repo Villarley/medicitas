@@ -59,7 +59,7 @@ Otros comandos: `make estado` (checkpoint y lotes pendientes), `make reprocesar 
 | [docs/etapa2/seguridad.md](docs/etapa2/seguridad.md) | Privacidad, roles, RLS (E2-10) |
 | [docs/etapa2/pruebas.md](docs/etapa2/pruebas.md) | Matriz requisito, prueba, evidencia |
 | [docs/etapa2/optimizacion.md](docs/etapa2/optimizacion.md) | Experimento de optimización (E2-12) |
-| [docs/etapa2/video.md](docs/etapa2/video.md) | Guion del video de la entrega |
+| [docs/etapa2/video.postman_collection.json](docs/etapa2/video.postman_collection.json) | Colección de Postman con las peticiones del video |
 | [video-demo-etapa-2.mp4](video-demo-etapa-2.mp4) | Video de la entrega de la Etapa 2 |
 
 Estructura nueva: `analitica/etl` (jobs PySpark), `analitica/dags`, `analitica/sql/indicadores`, `analitica/docker` (imágenes y arranque de Hive, Airflow y Superset), `analitica/datos/control`, `analitica/pruebas`, `analitica/superset/export`, `analitica/evidencia`, `Makefile`.
