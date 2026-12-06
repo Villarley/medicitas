@@ -1,0 +1,971 @@
+{
+  "info": {
+    "name": "MediCitas: pasos del video (Etapa 2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Peticiones del guion del video (docs/etapa2/video.md), en el orden en que se muestran. Primero enviar el token. Las reservas buscan solas el servicio, el espacio libre y el paciente si todavía no están; la carpeta 0 sirve para verlos antes. Los pasos que no tienen API (psql, cortar la publicación, recuperar) siguen en la terminal."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "api",
+      "value": "http://localhost:8000/api/v1"
+    },
+    {
+      "key": "keycloak",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "airflow",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "usuario_api",
+      "value": "recepcion.central-cartago"
+    },
+    {
+      "key": "usuario_otra_clinica",
+      "value": "recepcion.san-pedro"
+    },
+    {
+      "key": "clave_api",
+      "value": "Medicitas.2026"
+    },
+    {
+      "key": "airflow_usuario",
+      "value": "evaluador"
+    },
+    {
+      "key": "airflow_clave",
+      "value": "Evaluador.2026"
+    },
+    {
+      "key": "reprocesar_desde",
+      "value": "2026-11"
+    },
+    {
+      "key": "reprocesar_hasta",
+      "value": "2026-12"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "token_otra_clinica",
+      "value": ""
+    },
+    {
+      "key": "servicios",
+      "value": ""
+    },
+    {
+      "key": "servicio_idx",
+      "value": "0"
+    },
+    {
+      "key": "servicio_id",
+      "value": ""
+    },
+    {
+      "key": "profesional_id",
+      "value": ""
+    },
+    {
+      "key": "inicio",
+      "value": ""
+    },
+    {
+      "key": "desde",
+      "value": ""
+    },
+    {
+      "key": "hasta",
+      "value": ""
+    },
+    {
+      "key": "pacientes",
+      "value": ""
+    },
+    {
+      "key": "paciente_idx",
+      "value": "0"
+    },
+    {
+      "key": "paciente_id",
+      "value": ""
+    },
+    {
+      "key": "cita_id",
+      "value": ""
+    },
+    {
+      "key": "cita_recuperacion_id",
+      "value": ""
+    },
+    {
+      "key": "corrida_id",
+      "value": ""
+    },
+    {
+      "key": "reproceso_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Preparación (fuera de cámara)",
+      "description": "Token, un espacio libre y un paciente. Correr la carpeta completa con el Runner antes de grabar.",
+      "item": [
+        {
+          "name": "Token de recepción (Central Cartago)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{keycloak}}/realms/medicitas/protocol/openid-connect/token",
+            "description": "Pide el token a Keycloak con el cliente público medicitas-cli. El token dura unos minutos: si una petición responde 401, volver a enviar esta.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "medicitas-cli"
+                },
+                {
+                  "key": "username",
+                  "value": "{{usuario_api}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{clave_api}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Keycloak entrega el token\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar servicios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/servicios",
+            "description": "Guarda los servicios de la clínica para buscar un espacio libre."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Servicios listados\", () => pm.response.to.have.status(200));",
+                  "const ids = pm.response.json().filter(s => s.activo).map(s => s.id);",
+                  "pm.collectionVariables.set(\"servicios\", JSON.stringify(ids));",
+                  "pm.collectionVariables.set(\"servicio_idx\", 0);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar espacio libre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/disponibilidad/servicio?servicio_id={{servicio_id}}&desde={{desde}}&hasta={{hasta}}",
+            "description": "Busca el primer espacio libre entre mañana y 13 días después, profesional por profesional. Si el servicio no tiene espacios, pasa al siguiente (en el Runner lo hace solo; a mano, volver a enviar)."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const hoy = new Date();",
+                  "const fmt = d => d.toISOString().slice(0, 10);",
+                  "const desde = new Date(hoy.getTime() + 1 * 864e5), hasta = new Date(hoy.getTime() + 13 * 864e5);",
+                  "pm.collectionVariables.set(\"desde\", fmt(desde));",
+                  "pm.collectionVariables.set(\"hasta\", fmt(hasta));",
+                  "const servicios = JSON.parse(pm.collectionVariables.get(\"servicios\") || \"[]\");",
+                  "const i = Number(pm.collectionVariables.get(\"servicio_idx\") || 0);",
+                  "if (!servicios.length) throw new Error(\"Primero correr 'Listar servicios'\");",
+                  "pm.collectionVariables.set(\"servicio_id\", servicios[i % servicios.length]);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Consulta de disponibilidad respondió\", () => pm.response.to.have.status(200));",
+                  "const datos = pm.response.json();",
+                  "const libre = (datos.profesionales || []).flatMap(p => (p.dias || []).flatMap(d => d.espacios.map(e => ({p, e}))))[0];",
+                  "if (libre) {",
+                  "  pm.collectionVariables.set(\"profesional_id\", libre.p.profesional_id);",
+                  "  pm.collectionVariables.set(\"inicio\", libre.e.inicio);",
+                  "  console.log(`Espacio libre: ${libre.p.nombre} el ${libre.e.inicio}`);",
+                  "  pm.test(`Espacio libre encontrado: ${libre.p.nombre}, ${libre.e.inicio}`, () => true);",
+                  "} else {",
+                  "  const n = JSON.parse(pm.collectionVariables.get(\"servicios\")).length;",
+                  "  const i = Number(pm.collectionVariables.get(\"servicio_idx\") || 0) + 1;",
+                  "  pm.collectionVariables.set(\"servicio_idx\", i);",
+                  "  pm.test(\"Este servicio no tiene espacios en 14 días; volver a enviar para probar el siguiente\", () => pm.expect(i).to.be.below(n));",
+                  "  if (i < n) pm.execution.setNextRequest(pm.info.requestName);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Elegir paciente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/pacientes?limite=20",
+            "description": "Guarda 20 pacientes y usa el primero. Si la reserva responde PACIENTE_OCUPADO, la colección pasa al siguiente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Pacientes listados\", () => pm.response.to.have.status(200));",
+                  "const ids = pm.response.json().map(p => p.id);",
+                  "pm.collectionVariables.set(\"pacientes\", JSON.stringify(ids));",
+                  "pm.collectionVariables.set(\"paciente_idx\", 0);",
+                  "pm.collectionVariables.set(\"paciente_id\", ids[0]);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. De la API al OLTP (2:40)",
+      "description": "Reservar y cancelar una cita. Entre cada paso, mostrar en psql que version pasa de 1 a 2 y que cambio_seq sube.",
+      "item": [
+        {
+          "name": "Reservar cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/citas",
+            "description": "RF9. Crea la cita en el espacio encontrado. En psql: estado reservada, version 1.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paciente_id\": \"{{paciente_id}}\",\n  \"profesional_id\": \"{{profesional_id}}\",\n  \"servicio_id\": \"{{servicio_id}}\",\n  \"inicio\": \"{{inicio}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v = k => pm.collectionVariables.get(k);",
+                  "const faltan = [\"servicio_id\", \"profesional_id\", \"inicio\", \"paciente_id\"].filter(k => !v(k));",
+                  "if (faltan.length) {",
+                  "  console.log(\"Faltaban \" + faltan.join(\", \") + \"; se buscan automáticamente.\");",
+                  "  const api = v(\"api\"), auth = {key: \"Authorization\", value: \"Bearer \" + v(\"token\")};",
+                  "  const get = url => new Promise((ok, mal) => pm.sendRequest({url: api + url, header: [auth]}, (e, r) => {",
+                  "    if (e) return mal(e);",
+                  "    if (r.code === 401) return mal(new Error(\"Token vencido: volver a enviar 'Token de recepción (Central Cartago)'\"));",
+                  "    if (r.code !== 200) return mal(new Error(url + \" respondió \" + r.code));",
+                  "    ok(r.json());",
+                  "  }));",
+                  "  const fmt = d => d.toISOString().slice(0, 10);",
+                  "  const desde = fmt(new Date(Date.now() + 864e5)), hasta = fmt(new Date(Date.now() + 13 * 864e5));",
+                  "  (async () => {",
+                  "    const servicios = (await get(\"/servicios\")).filter(x => x.activo).map(x => x.id);",
+                  "    let libre = null;",
+                  "    for (const srv of servicios) {",
+                  "      const d = await get(`/disponibilidad/servicio?servicio_id=${srv}&desde=${desde}&hasta=${hasta}`);",
+                  "      const e = (d.profesionales || []).flatMap(p => (p.dias || []).flatMap(dd => dd.espacios.map(x => ({p, x}))))[0];",
+                  "      if (e) { libre = {srv, e}; break; }",
+                  "    }",
+                  "    if (!libre) throw new Error(\"No hay espacios libres en los próximos 14 días\");",
+                  "    const pacientes = (await get(\"/pacientes?limite=20\")).map(x => x.id);",
+                  "    pm.collectionVariables.set(\"servicios\", JSON.stringify(servicios));",
+                  "    pm.collectionVariables.set(\"servicio_id\", libre.srv);",
+                  "    pm.collectionVariables.set(\"profesional_id\", libre.e.p.profesional_id);",
+                  "    pm.collectionVariables.set(\"inicio\", libre.e.x.inicio);",
+                  "    pm.collectionVariables.set(\"pacientes\", JSON.stringify(pacientes));",
+                  "    pm.collectionVariables.set(\"paciente_idx\", 0);",
+                  "    pm.collectionVariables.set(\"paciente_id\", pacientes[0]);",
+                  "    console.log(`Espacio libre: ${libre.e.p.nombre} el ${libre.e.x.inicio}`);",
+                  "  })().catch(err => { console.error(err.message); throw err; });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (pm.response.code === 409 && r.error && r.error.codigo === \"PACIENTE_OCUPADO\") {",
+                  "  const pac = JSON.parse(pm.collectionVariables.get(\"pacientes\"));",
+                  "  const i = Number(pm.collectionVariables.get(\"paciente_idx\") || 0) + 1;",
+                  "  pm.collectionVariables.set(\"paciente_idx\", i);",
+                  "  pm.collectionVariables.set(\"paciente_id\", pac[i % pac.length]);",
+                  "  pm.test(\"El paciente ya tiene cita a esa hora; se cambió de paciente, volver a enviar\", () => pm.expect.fail());",
+                  "  pm.execution.setNextRequest(pm.info.requestName);",
+                  "  return;",
+                  "}",
+                  "pm.test(\"La cita se creó (201)\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Estado reservada\", () => pm.expect(r.estado).to.eql(\"reservada\"));",
+                  "pm.collectionVariables.set(\"cita_id\", r.id);",
+                  "console.log(\"cita_id = \" + r.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver cita (reservada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/citas/{{cita_id}}",
+            "description": "Confirma el estado reservada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"La cita existe\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Estado reservada\", () => pm.expect(pm.response.json().estado).to.eql(\"reservada\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelar cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/citas/{{cita_id}}/cancelar",
+            "description": "RF11. Cancela la cita. En psql: estado cancelada, version 2 y un cambio_seq mayor; ese número es el que la extracción lee.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Demo video\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"La cancelación se aplicó\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Estado cancelada\", () => pm.expect(pm.response.json().estado).to.eql(\"cancelada\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver cita (cancelada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/citas/{{cita_id}}",
+            "description": "Confirma el estado cancelada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"La cita existe\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Estado cancelada\", () => pm.expect(pm.response.json().estado).to.eql(\"cancelada\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. DAG en Airflow (4:20)",
+      "description": "Lo mismo que make dag, pero por la API REST de Airflow. Después abrir la vista de grafo de la corrida en http://localhost:8081.",
+      "item": [
+        {
+          "name": "Despausar el DAG",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl",
+            "description": "El DAG viene pausado. Al despausarlo también queda la programación cada hora.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_paused\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DAG activo\", () => pm.expect(pm.response.json().is_paused).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lanzar corrida incremental",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns",
+            "description": "Igual que make dag. Extrae los cambios nuevos (la cancelación), transforma, valida, publica y verifica.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conf\": {\n    \"modo\": \"incremental\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Airflow aceptó la corrida\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set(\"corrida_id\", r.dag_run_id);",
+                  "console.log(\"dag_run_id = \" + r.dag_run_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estado de la corrida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns/{{corrida_id}}",
+            "description": "Enviar cada tanto hasta que diga success (30 a 60 segundos).",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test(`Estado de la corrida: ${r.state}`, () => pm.expect([\"queued\", \"running\", \"success\"]).to.include(r.state));",
+                  "if (r.state !== \"success\") console.log(\"Todavía no termina; volver a enviar en unos segundos.\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tareas de la corrida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns/{{corrida_id}}/taskInstances",
+            "description": "Las siete tareas en orden, con su estado e intento. Los conteos de leídos, válidos, rechazados y aplicados están en el log de cada tarea en Airflow.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const t = pm.response.json().task_instances || [];",
+                  "const orden = [\"id_aplicacion\", \"recuperar_publicacion\", \"extraer\", \"transformar\", \"validar\", \"publicar\", \"verificar\"];",
+                  "t.sort((a, b) => orden.indexOf(a.task_id) - orden.indexOf(b.task_id));",
+                  "t.forEach(x => pm.test(`${x.task_id}: ${x.state} (intento ${x.try_number})`, () => pm.expect(x.state).to.not.eql(\"failed\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Reproceso sin duplicados (5:20)",
+      "description": "Contar hechos en la terminal antes y después: misma cantidad, una fila por cita.",
+      "item": [
+        {
+          "name": "Lanzar reproceso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns",
+            "description": "Igual que make reprocesar DESDE=2026-11 HASTA=2026-12. Vuelve a armar esos meses desde los lotes ya extraídos, sin leer el OLTP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conf\": {\n    \"modo\": \"reprocesar\",\n    \"desde_mes\": \"{{reprocesar_desde}}\",\n    \"hasta_mes\": \"{{reprocesar_hasta}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Airflow aceptó la corrida\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set(\"reproceso_id\", r.dag_run_id);",
+                  "console.log(\"dag_run_id = \" + r.dag_run_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estado del reproceso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns/{{reproceso_id}}",
+            "description": "Enviar hasta que diga success.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test(`Estado de la corrida: ${r.state}`, () => pm.expect([\"queued\", \"running\", \"success\"]).to.include(r.state));",
+                  "if (r.state !== \"success\") console.log(\"Todavía no termina; volver a enviar en unos segundos.\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tareas del reproceso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{airflow}}/api/v1/dags/medicitas_etl/dagRuns/{{reproceso_id}}/taskInstances",
+            "description": "extraer dice 'reprocesar: sin extracción'; el resto corre igual que en una carga normal.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{airflow_usuario}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{airflow_clave}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const t = pm.response.json().task_instances || [];",
+                  "const orden = [\"id_aplicacion\", \"recuperar_publicacion\", \"extraer\", \"transformar\", \"validar\", \"publicar\", \"verificar\"];",
+                  "t.sort((a, b) => orden.indexOf(a.task_id) - orden.indexOf(b.task_id));",
+                  "t.forEach(x => pm.test(`${x.task_id}: ${x.state} (intento ${x.try_number})`, () => pm.expect(x.state).to.not.eql(\"failed\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Cambio para la carga interrumpida (6:20)",
+      "description": "La publicación solo se corta si hay un cambio nuevo. Hacer esta reserva y después seguir en la terminal (cortar la publicación, make estado, make recuperar).",
+      "item": [
+        {
+          "name": "Buscar otro espacio libre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/disponibilidad/servicio?servicio_id={{servicio_id}}&desde={{desde}}&hasta={{hasta}}",
+            "description": "El espacio anterior quedó libre otra vez al cancelar, pero se busca de nuevo por si acaso."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const hoy = new Date();",
+                  "const fmt = d => d.toISOString().slice(0, 10);",
+                  "const desde = new Date(hoy.getTime() + 1 * 864e5), hasta = new Date(hoy.getTime() + 13 * 864e5);",
+                  "pm.collectionVariables.set(\"desde\", fmt(desde));",
+                  "pm.collectionVariables.set(\"hasta\", fmt(hasta));",
+                  "const servicios = JSON.parse(pm.collectionVariables.get(\"servicios\") || \"[]\");",
+                  "const i = Number(pm.collectionVariables.get(\"servicio_idx\") || 0);",
+                  "if (!servicios.length) throw new Error(\"Primero correr 'Listar servicios'\");",
+                  "pm.collectionVariables.set(\"servicio_id\", servicios[i % servicios.length]);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Consulta de disponibilidad respondió\", () => pm.response.to.have.status(200));",
+                  "const datos = pm.response.json();",
+                  "const libre = (datos.profesionales || []).flatMap(p => (p.dias || []).flatMap(d => d.espacios.map(e => ({p, e}))))[0];",
+                  "if (libre) {",
+                  "  pm.collectionVariables.set(\"profesional_id\", libre.p.profesional_id);",
+                  "  pm.collectionVariables.set(\"inicio\", libre.e.inicio);",
+                  "  console.log(`Espacio libre: ${libre.p.nombre} el ${libre.e.inicio}`);",
+                  "  pm.test(`Espacio libre encontrado: ${libre.p.nombre}, ${libre.e.inicio}`, () => true);",
+                  "} else {",
+                  "  const n = JSON.parse(pm.collectionVariables.get(\"servicios\")).length;",
+                  "  const i = Number(pm.collectionVariables.get(\"servicio_idx\") || 0) + 1;",
+                  "  pm.collectionVariables.set(\"servicio_idx\", i);",
+                  "  pm.test(\"Este servicio no tiene espacios en 14 días; volver a enviar para probar el siguiente\", () => pm.expect(i).to.be.below(n));",
+                  "  if (i < n) pm.execution.setNextRequest(pm.info.requestName);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reservar cita para la prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{api}}/citas",
+            "description": "Deja un cambio pendiente en el OLTP para que el ciclo tenga algo que publicar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paciente_id\": \"{{paciente_id}}\",\n  \"profesional_id\": \"{{profesional_id}}\",\n  \"servicio_id\": \"{{servicio_id}}\",\n  \"inicio\": \"{{inicio}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const v = k => pm.collectionVariables.get(k);",
+                  "const faltan = [\"servicio_id\", \"profesional_id\", \"inicio\", \"paciente_id\"].filter(k => !v(k));",
+                  "if (faltan.length) {",
+                  "  console.log(\"Faltaban \" + faltan.join(\", \") + \"; se buscan automáticamente.\");",
+                  "  const api = v(\"api\"), auth = {key: \"Authorization\", value: \"Bearer \" + v(\"token\")};",
+                  "  const get = url => new Promise((ok, mal) => pm.sendRequest({url: api + url, header: [auth]}, (e, r) => {",
+                  "    if (e) return mal(e);",
+                  "    if (r.code === 401) return mal(new Error(\"Token vencido: volver a enviar 'Token de recepción (Central Cartago)'\"));",
+                  "    if (r.code !== 200) return mal(new Error(url + \" respondió \" + r.code));",
+                  "    ok(r.json());",
+                  "  }));",
+                  "  const fmt = d => d.toISOString().slice(0, 10);",
+                  "  const desde = fmt(new Date(Date.now() + 864e5)), hasta = fmt(new Date(Date.now() + 13 * 864e5));",
+                  "  (async () => {",
+                  "    const servicios = (await get(\"/servicios\")).filter(x => x.activo).map(x => x.id);",
+                  "    let libre = null;",
+                  "    for (const srv of servicios) {",
+                  "      const d = await get(`/disponibilidad/servicio?servicio_id=${srv}&desde=${desde}&hasta=${hasta}`);",
+                  "      const e = (d.profesionales || []).flatMap(p => (p.dias || []).flatMap(dd => dd.espacios.map(x => ({p, x}))))[0];",
+                  "      if (e) { libre = {srv, e}; break; }",
+                  "    }",
+                  "    if (!libre) throw new Error(\"No hay espacios libres en los próximos 14 días\");",
+                  "    const pacientes = (await get(\"/pacientes?limite=20\")).map(x => x.id);",
+                  "    pm.collectionVariables.set(\"servicios\", JSON.stringify(servicios));",
+                  "    pm.collectionVariables.set(\"servicio_id\", libre.srv);",
+                  "    pm.collectionVariables.set(\"profesional_id\", libre.e.p.profesional_id);",
+                  "    pm.collectionVariables.set(\"inicio\", libre.e.x.inicio);",
+                  "    pm.collectionVariables.set(\"pacientes\", JSON.stringify(pacientes));",
+                  "    pm.collectionVariables.set(\"paciente_idx\", 0);",
+                  "    pm.collectionVariables.set(\"paciente_id\", pacientes[0]);",
+                  "    console.log(`Espacio libre: ${libre.e.p.nombre} el ${libre.e.x.inicio}`);",
+                  "  })().catch(err => { console.error(err.message); throw err; });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (pm.response.code === 409 && r.error && r.error.codigo === \"PACIENTE_OCUPADO\") {",
+                  "  const pac = JSON.parse(pm.collectionVariables.get(\"pacientes\"));",
+                  "  const i = Number(pm.collectionVariables.get(\"paciente_idx\") || 0) + 1;",
+                  "  pm.collectionVariables.set(\"paciente_idx\", i);",
+                  "  pm.collectionVariables.set(\"paciente_id\", pac[i % pac.length]);",
+                  "  pm.test(\"El paciente ya tiene cita a esa hora; se cambió de paciente, volver a enviar\", () => pm.expect.fail());",
+                  "  pm.execution.setNextRequest(pm.info.requestName);",
+                  "  return;",
+                  "}",
+                  "pm.test(\"La cita se creó (201)\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Estado reservada\", () => pm.expect(r.estado).to.eql(\"reservada\"));",
+                  "pm.collectionVariables.set(\"cita_recuperacion_id\", r.id);",
+                  "console.log(\"cita_id = \" + r.id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Aislamiento en la API (8:00)",
+      "description": "Complemento del aislamiento en Superset: otra clínica no ve la cita ni por la API.",
+      "item": [
+        {
+          "name": "Token de recepción (San Pedro)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{keycloak}}/realms/medicitas/protocol/openid-connect/token",
+            "description": "Token de un usuario de otra clínica.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "medicitas-cli"
+                },
+                {
+                  "key": "username",
+                  "value": "{{usuario_otra_clinica}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{clave_api}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Keycloak entrega el token\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"token_otra_clinica\", pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Otra clínica pide la cita",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{api}}/citas/{{cita_id}}",
+            "description": "RLS en PostgreSQL: para San Pedro la cita de Central Cartago no existe, así que responde 404 y no 403 (no revela que existe).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_otra_clinica}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Hay una cita reservada antes (carpeta 1)\", () => pm.expect(pm.collectionVariables.get(\"cita_id\")).to.not.be.empty);",
+                  "pm.test(\"La otra clínica no la ve (404 Cita no encontrada)\", () => { pm.response.to.have.status(404); pm.expect(pm.response.json().error.codigo).to.eql(\"NO_ENCONTRADO\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
