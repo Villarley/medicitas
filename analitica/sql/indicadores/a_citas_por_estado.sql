@@ -15,5 +15,6 @@ SELECT CASE WHEN grouping(p.nombre) = 0 THEN 'profesional'
   JOIN ${db}.dim_fecha f       ON f.fecha_sk = h.fecha_atencion_sk
  WHERE c.codigo = '${clinica}'
    AND f.fecha BETWEEN DATE '${desde}' AND DATE '${hasta}'
+   AND h.mes_atencion BETWEEN substr('${desde}', 1, 7) AND substr('${hasta}', 1, 7)
  GROUP BY GROUPING SETS ((h.estado), (p.nombre, h.estado), (s.nombre, h.estado))
  ORDER BY nivel, grupo, estado
