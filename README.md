@@ -177,6 +177,8 @@ Bitácora (RF18): se registra la lectura y la escritura de datos de contacto (`G
 
 | Documento | Contenido |
 |---|---|
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | **Empezar acá.** Sistema completo (Etapa 1 y 2): componentes, conexiones, flujo de un dato, garantías e índice de documentos |
+| [CLAUDE.md](CLAUDE.md) | Mapa del repositorio y reglas para asistentes de IA (también `api/`, `db/` y `analitica/CLAUDE.md`) |
 | [docs/diseno.md](docs/diseno.md) | Diagrama ER, diccionario de datos, 3FN paso a paso, desnormalizaciones |
 | [docs/multitenancy.md](docs/multitenancy.md) | Comparación de estrategias, la elegida y sus trade-offs, evidencia de I5 |
 | [docs/concurrencia.md](docs/concurrencia.md) | La pregunta rectora, nivel de aislamiento, deadlock |
@@ -196,6 +198,7 @@ db/init/        00_roles.sh, 01_esquema.sql, 02_reglas.sql, 03_seguridad.sql, 04
 keycloak/       realm-base.json, medicitas-realm.json (generado)
 scripts/        generar_semilla.py, demo.sh, explicar_indices.sql
 peticiones/     medicitas.http
+analitica/      etl/ (jobs PySpark), dags/, sql/indicadores/, docker/, datos/control/, pruebas/, superset/export/, evidencia/
 api/            cmd/api, cmd/medircache, internal/{auth,cache,citas,config,db,disponibilidad,errores,http,identidad,keycloak}, pruebas/
 docs/
 ```
