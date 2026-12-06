@@ -1,3 +1,7 @@
+---
+tags: [etapa2, etl]
+---
+
 # Extracción por lotes (E2-1 a E2-4)
 
 ## Qué se agregó al OLTP
@@ -95,4 +99,13 @@ make dag                      # incremental por Airflow
 
 `--modo inicial` se niega a correr si ya hay checkpoint, para no rehacer la carga por error.
 
-El incremental nunca borra y recarga el warehouse: solo reconstruye las particiones donde cayó algún cambio (ver `publicacion.md`).
+El incremental nunca borra y recarga el warehouse: solo reconstruye las particiones donde cayó algún cambio (ver [publicacion.md](publicacion.md)).
+
+## Relacionado
+
+- [Diseño del modelo de datos](../etapa1/diseno.md)
+- [Concurrencia](../etapa1/concurrencia.md)
+- [Transformación y DAG](etl-y-dag.md)
+- [Publicación recuperable](publicacion.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Inicio](../Inicio.md)

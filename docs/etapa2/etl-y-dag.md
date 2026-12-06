@@ -1,3 +1,7 @@
+---
+tags: [etapa2, etl]
+---
+
 # Transformación PySpark (E2-5) y DAG de Airflow (E2-6)
 
 ## Una aplicación
@@ -30,7 +34,7 @@ Todo el trabajo es de Spark (DataFrames, ventanas, joins). Python solo arma el p
 | ORIGEN_INVALIDO | cita_origen_id que no es UUID |
 
 3. **Fechas y zonas horarias.** El OLTP guarda `timestamptz`; Spark trabaja en UTC (`spark.sql.session.timeZone=UTC` y la JVM en UTC). La hora local sale de la zona de la clínica (`from_utc_timestamp`) y de ahí el mes y las fechas de atención y creación.
-4. **Dimensiones.** Se construyen con claves estables y SCD2 (ver `modelo.md`) y se integran: clínica, servicio de esa clínica, versión del profesional vigente en `creada_en`, fechas. Sin dimensión: rechazo `REF_*_FALTANTE`.
+4. **Dimensiones.** Se construyen con claves estables y SCD2 (ver [modelo.md](modelo.md)) y se integran: clínica, servicio de esa clínica, versión del profesional vigente en `creada_en`, fechas. Sin dimensión: rechazo `REF_*_FALTANTE`.
 5. **Deduplicación dentro de la corrida.** Ventana por `cita_id` ordenada por versión, `cambio_seq` y lote. Gana la primera; las demás se descartan como `DUPLICADO` (misma versión) o `VERSION_SUPERADA_EN_CORRIDA` (versión menor).
 6. **Deduplicación entre ejecuciones.** Se compara con `version_aplicada` del warehouse publicado. Mayor: se aplica. Igual: `VERSION_YA_APLICADA` (un lote repetido). Menor: `VERSION_ANTIGUA` (llegó tarde; no revierte el estado).
 7. **Particiones afectadas.** Los meses donde caen las filas a aplicar más los meses donde esas citas estaban antes. Para cada uno: filas que ya estaban y no cambian + filas nuevas. Se escriben en staging, una carpeta por mes.
@@ -90,3 +94,11 @@ make reprocesar DESDE=2026-10 HASTA=2026-11
 ```
 
 o desde la consola de Airflow (http://localhost:8081, usuario `evaluador`), "Trigger DAG w/ config".
+
+## Relacionado
+
+- [Extracción por lotes](extraccion.md)
+- [Modelo dimensional](modelo.md)
+- [Publicación recuperable](publicacion.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Inicio](../Inicio.md)

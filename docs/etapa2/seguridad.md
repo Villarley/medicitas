@@ -1,3 +1,7 @@
+---
+tags: [etapa2, seguridad]
+---
+
 # Aislamiento y privacidad en la capa analítica (E2-10)
 
 ## Datos
@@ -59,3 +63,11 @@ Solo hay un dashboard, así que "acceder a otro dashboard" se cubre por el lado 
 ## Secretos
 
 `.env` no se versiona. `.env.example` trae valores de desarrollo. Las claves de PostgreSQL de Hive, Airflow y Superset, la clave Fernet de Airflow y la `SECRET_KEY` de Superset llegan por entorno.
+
+## Relacionado
+
+- [Multitenancy](../etapa1/multitenancy.md)
+- [Identidad (Keycloak)](../etapa1/identidad.md)
+- [Indicadores](indicadores.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Inicio](../Inicio.md)

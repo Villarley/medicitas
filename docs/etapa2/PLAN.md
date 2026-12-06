@@ -1,6 +1,10 @@
-# Etapa 2 · Plan de integración e implementación
+---
+tags: [etapa2, plan]
+---
 
-Este archivo es el contrato de trabajo de la Etapa 2, igual que `docs/CONTRATO.md` lo fue para la Etapa 1. Si algo cambia, se cambia acá primero.
+# Etapa 2: Plan de integración e implementación
+
+Este archivo es el contrato de trabajo de la Etapa 2, igual que [CONTRATO.md](../etapa1/CONTRATO.md) lo fue para la Etapa 1. Si algo cambia, se cambia acá primero.
 
 ## 1. Decisiones de entrada
 
@@ -53,15 +57,15 @@ Todo lo de `/data` vive en un solo volumen de Docker (`datos_analitica`) montado
 
 Cada fila dice qué se construye, dónde queda y con qué prueba se demuestra. "Resp." es quién lo defiende en la defensa; quien lo defiende tiene que poder explicarlo completo.
 
-### E2-1 · Datos de origen
+### E2-1: Datos de origen
 
 - Se agregan a `cita` las columnas `version` (1 al crear, +1 en cada cambio) y `cambio_seq` (secuencia global), más `actualizado_en`. Las mantiene un trigger en la misma transacción de negocio, así que crear, cancelar, reprogramar y registrar desenlace las mueven sin tocar la API.
 - A `profesional` se le agrega `actualizado_en` para fechar los cambios de especialidad (lo usa SCD2).
-- Esquema de extracción documentado en `docs/etapa2/extraccion.md`. No se extraen pacientes, notas, contactos ni el texto del motivo de cancelación.
+- Esquema de extracción documentado en [extraccion.md](extraccion.md). No se extraen pacientes, notas, contactos ni el texto del motivo de cancelación.
 - Archivos: `db/init/06_etl_rol.sh`, `db/init/07_etapa2.sql`.
 - Prueba: CA2 (la API crea y cancela, el lote siguiente lo trae con la versión nueva).
 
-### E2-2 · Selección incremental y punto de control
+### E2-2: Selección incremental y punto de control
 
 - Ventana: `cambio_seq > checkpoint AND cambio_seq <= corte`.
 - El corte lo da `etl_tomar_corte()`: toma `LOCK TABLE cita IN SHARE MODE` (espera a que confirmen las escrituras en curso y frena las nuevas unos milisegundos), lee el último valor de la secuencia y suelta el candado. Cualquier escritura posterior recibe un número mayor y cae en el lote siguiente.
@@ -69,65 +73,65 @@ Cada fila dice qué se construye, dónde queda y con qué prueba se demuestra. "
 - El punto de control solo avanza después de escribir, releer y validar el lote. La aplicación al warehouse lleva su propio registro (`/data/control/aplicacion.json`).
 - Prueba: `pruebas/test_extraccion.py` con una transacción abierta durante el corte y una escritura después del corte.
 
-### E2-3 · Lotes recuperables
+### E2-3: Lotes recuperables
 
 - El lote se escribe en `/data/raw/lotes/<lote>.tmp/`, se relee, se escribe `_manifiesto.json` (lote, ventana, corte, esquema, conteos, estado) y recién ahí se renombra a `/data/raw/lotes/<lote>/`. Un directorio `.tmp` nunca se considera listo.
 - Tras una falla se vuelve a extraer desde el último punto de control. Se admite releer.
 - Prueba: CA4, matar el proceso en medio de la escritura y reintentar.
 
-### E2-4 · Carga inicial e incremental
+### E2-4: Carga inicial e incremental
 
 - La carga inicial es el primer lote con checkpoint 0. Usa el mismo corte. Cuando una cita aparece en la inicial y en un incremental, gana la versión mayor.
 - El incremental reconstruye solo las particiones afectadas; nunca borra y recarga todo.
 - Comando: `make carga-inicial` (o el DAG con `modo=inicial`).
 - Prueba: conteo OLTP contra warehouse después de inicial + incremental.
 
-### E2-5 · Transformaciones PySpark
+### E2-5: Transformaciones PySpark
 
 - Esquema explícito (`etl/esquemas.py`), validación de campos, fechas en UTC y hora local de la clínica, deduplicación dentro del lote (versión mayor) y entre ejecuciones (versión aplicada en el hecho), integración con dimensiones.
 - Rechazados a `cuarentena` (tabla Parquet particionada por lote) con su motivo.
 - Prueba: CA5 con el conjunto de control (registros inválidos, versión atrasada).
 
-### E2-6 · DAG de Airflow
+### E2-6: DAG de Airflow
 
 - DAG `medicitas_etl`: `id_aplicacion` > `recuperar_publicacion` > `extraer` > `transformar` > `validar` > `publicar` > `verificar`. La validación del lote crudo va dentro de `extraer` (antes de darlo por listo); el registro de la ejecución y la invalidación de la caché de Superset van dentro de `publicar`.
 - Parámetros: `modo` (`incremental`, `inicial`, `reprocesar`), `desde_mes`, `hasta_mes`, `lote`. Reintentos 2, `max_active_runs=1`, programado cada hora y disparable a mano.
 - Métricas por ejecución en `ctl_ejecucion` (leídos, válidos, rechazados, aplicados, tiempos, estado).
 
-### E2-7 · Warehouse
+### E2-7: Warehouse
 
 - Estrella: `hechos_cita` (snapshot acumulativo, una fila por cita) con `dim_fecha` (rol creación y rol atención), `dim_clinica`, `dim_profesional` (SCD2), `dim_servicio`.
 - Partición de los hechos por `mes_atencion` (AAAA-MM en hora local de la clínica). Con los volúmenes del proyecto, partir por día deja archivos diminutos y partir por clínica no sirve a los filtros por periodo.
 - Claves sustitutas estables: una dimensión se reconstruye completa pero reutiliza la clave de cada clave de origen ya vista.
-- Diccionario en `docs/etapa2/modelo.md`.
+- Diccionario en [modelo.md](modelo.md).
 
-### E2-8 · Actualizaciones idempotentes y publicación
+### E2-8: Actualizaciones idempotentes y publicación
 
 - Para cada partición afectada se arma la versión nueva = filas previas que no cambiaron + filas ganadoras del lote. Si una cita cambia de partición se reconstruyen la vieja y la nueva.
 - Cada versión de partición se escribe en un directorio nuevo y se publica con `ALTER TABLE ... PARTITION (...) SET LOCATION`. Nunca se sobreescribe un directorio visible.
 - Diario de publicación en `/data/control/publicaciones/<lote>.json` con cada partición pendiente o completada. Mientras el diario no está completo, la bandera `ctl_estado_capa` dice `publicando` y las vistas que consulta Superset fallan a propósito (`assert_true`). La recuperación completa o revierte usando el diario.
 - Prueba: CA3 (repetir lote) y CA4 (interrumpir la publicación a mitad).
 
-### E2-9 · Indicadores
+### E2-9: Indicadores
 
 - Consultas Spark SQL en `sql/indicadores/` y dashboard en Superset con los cuatro indicadores, filtros de clínica y periodo, desglose por profesional y servicio, y la hora de la última carga.
 - Denominador cero da `NULL` (sin datos), nunca 0.
 - Prueba: CA6 contra los valores esperados escritos a mano para el conjunto de control.
 
-### E2-10 · Aislamiento y privacidad
+### E2-10: Aislamiento y privacidad
 
 - Superset con una cuenta y un rol por clínica, RLS sobre todos los datasets, sin SQL Lab ni edición. Admin solo para el evaluador.
 - Prueba: CA7 con cuentas restringidas: gráficos, datos del dataset, parámetros manipulados y caché.
 
-### E2-11 · Ejecución local
+### E2-11: Ejecución local
 
 - `cp .env.example .env && docker compose up --build -d` levanta y configura todo, incluido Superset (base, datasets, gráficos, dashboard, roles y RLS por script).
 - `Makefile` con `arrancar`, `carga-inicial`, `dag`, `reprocesar`, `recuperar`, `estado`, `pruebas`, `control`, `exportar-superset`, `limpiar`.
 
-### E2-12 · Optimización medida (Fabián)
+### E2-12: Optimización medida (Fabián)
 
 - Fabián elige y mide. Propuesta inicial: la consulta de ausentismo filtrando por fecha de atención sin poda de particiones contra la misma consulta con el predicado sobre `mes_atencion`. Tres ejecuciones por variante, plan con `EXPLAIN FORMATTED`, mismo resultado.
-- Guía en `docs/etapa2/optimizacion.md` (esqueleto listo para que Fabián lo complete).
+- Guía en [optimizacion.md](optimizacion.md) (esqueleto listo para que Fabián lo complete).
 
 ### SCD tipo 2 (opcional para grupos de dos; se incluye)
 
@@ -179,7 +183,22 @@ Fabián trabaja en su propia rama (`fabian/optimizacion`) y abre PR contra `etap
 
 | Pieza | Estado |
 |---|---|
-| E2-1 a E2-11, SCD2 | Implementado y probado en la pila local (ver `pruebas.md`) |
-| E2-12 | Pendiente, Fabián (`optimizacion.md` tiene la guía) |
-| Tag `etapa-1` | Falta subirlo (el entorno donde se trabajó no puede publicar tags) |
-| Video, declaración de IA final | Pendiente |
+| E2-1 a E2-11, SCD2 | Implementado y probado en la pila local (ver [pruebas.md](pruebas.md)) |
+| E2-12 | Hecho ([optimizacion.md](optimizacion.md), scripts y resultados en `analitica/rendimiento/`) |
+| Tag `etapa-1` | Creado en local; falta subirlo |
+| Video, declaración de IA final | Hecho |
+
+## Relacionado
+
+- [Contexto de la Etapa 2](CONTEXTO.md)
+- [Arquitectura](arquitectura.md)
+- [Extracción por lotes](extraccion.md)
+- [Transformación y DAG](etl-y-dag.md)
+- [Modelo dimensional](modelo.md)
+- [Publicación recuperable](publicacion.md)
+- [Indicadores](indicadores.md)
+- [Seguridad de la capa analítica](seguridad.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Optimización medida](optimizacion.md)
+- [Contrato técnico de la Etapa 1](../etapa1/CONTRATO.md)
+- [Inicio](../Inicio.md)

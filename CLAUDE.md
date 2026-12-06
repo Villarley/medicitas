@@ -1,6 +1,6 @@
-# MediCitas · contexto para asistentes de IA
+# MediCitas: contexto para asistentes de IA
 
-Este archivo lo lee Claude Code al abrir el repositorio. Dice qué es el proyecto, dónde está cada cosa y qué reglas seguir. Los detalles están en los documentos que se enlazan; acá solo va el mapa. Hay archivos `CLAUDE.md` más específicos en `api/`, `db/` y `analitica/` que se cargan al trabajar en esas carpetas.
+Este archivo lo lee Claude Code al abrir el repositorio. Dice qué es el proyecto, dónde está cada cosa y qué reglas seguir. Los detalles están en los documentos que se enlazan; acá solo va el mapa. Hay archivos [CLAUDE.md](CLAUDE.md) más específicos en `api/`, `db/` y `analitica/` que se cargan al trabajar en esas carpetas.
 
 ## Qué es
 
@@ -15,26 +15,26 @@ Arquitectura completa, componentes y conexiones: **[docs/ARQUITECTURA.md](docs/A
 
 | Componente | Código | Documentación |
 |---|---|---|
-| Modelo relacional, reglas, RLS | `db/init/01..04_*.sql` | `docs/diseno.md`, `docs/multitenancy.md` |
-| Concurrencia (reservas, deadlock) | `api/internal/citas`, `db/init/02_reglas.sql` | `docs/concurrencia.md` |
-| Identidad (Keycloak, tokens) | `api/internal/auth`, `api/internal/identidad`, `keycloak/` | `docs/identidad.md` |
-| Caché de disponibilidad | `api/internal/cache`, `api/internal/disponibilidad` | `docs/cache.md` |
-| Contrato de la API | `api/internal/http` | `README.md` (sección Contrato), `docs/CONTRATO.md` |
-| Semilla de datos | `scripts/generar_semilla.py` → `db/init/05_semilla.sql`, `keycloak/medicitas-realm.json` | `README.md` |
-| Versión de cita y corte del ETL | `db/init/06_etl_rol.sh`, `db/init/07_etapa2.sql` | `docs/etapa2/extraccion.md` |
-| Extracción por lotes | `analitica/etl/extraccion.py`, `lotes.py` | `docs/etapa2/extraccion.md` |
-| Transformación y cuarentena | `analitica/etl/transformacion.py`, `dimensiones.py`, `calidad.py` | `docs/etapa2/etl-y-dag.md` |
-| Modelo dimensional y SCD2 | `analitica/etl/esquemas.py`, `catalogo.py`, `dimensiones.py` | `docs/etapa2/modelo.md` |
-| Publicación y recuperación | `analitica/etl/publicacion.py`, `verificacion.py` | `docs/etapa2/publicacion.md` |
-| DAG de Airflow | `analitica/dags/medicitas_etl.py` | `docs/etapa2/etl-y-dag.md` |
-| Indicadores | `analitica/sql/indicadores/*.sql`, `analitica/docker/superset/init_superset.py` | `docs/etapa2/indicadores.md` |
-| Superset, roles y RLS | `analitica/docker/superset/` | `docs/etapa2/seguridad.md` |
-| Servicios de la capa analítica | `docker-compose.yml`, `analitica/docker/` | `docs/etapa2/arquitectura.md` |
-| Pruebas Etapa 1 | `api/pruebas/` | `docs/pruebas.md` |
-| Pruebas Etapa 2 | `analitica/pruebas/`, `analitica/datos/control/` | `docs/etapa2/pruebas.md` |
-| Optimización (E2-12) | pendiente: `analitica/rendimiento/` | `docs/etapa2/optimizacion.md` |
-| Plan, estado y reparto | | `docs/etapa2/PLAN.md`, `docs/etapa2/CONTEXTO.md` |
-| Uso de IA | | `docs/declaracion-ia.md` |
+| Modelo relacional, reglas, RLS | `db/init/01..04_*.sql` | [docs/etapa1/diseno.md](docs/etapa1/diseno.md), [docs/etapa1/multitenancy.md](docs/etapa1/multitenancy.md) |
+| Concurrencia (reservas, deadlock) | `api/internal/citas`, `db/init/02_reglas.sql` | [docs/etapa1/concurrencia.md](docs/etapa1/concurrencia.md) |
+| Identidad (Keycloak, tokens) | `api/internal/auth`, `api/internal/identidad`, `keycloak/` | [docs/etapa1/identidad.md](docs/etapa1/identidad.md) |
+| Caché de disponibilidad | `api/internal/cache`, `api/internal/disponibilidad` | [docs/etapa1/cache.md](docs/etapa1/cache.md) |
+| Contrato de la API | `api/internal/http` | [README.md](README.md) (sección Contrato), [docs/etapa1/CONTRATO.md](docs/etapa1/CONTRATO.md) |
+| Semilla de datos | `scripts/generar_semilla.py` → `db/init/05_semilla.sql`, `keycloak/medicitas-realm.json` | [README.md](README.md) |
+| Versión de cita y corte del ETL | `db/init/06_etl_rol.sh`, `db/init/07_etapa2.sql` | [docs/etapa2/extraccion.md](docs/etapa2/extraccion.md) |
+| Extracción por lotes | `analitica/etl/extraccion.py`, `lotes.py` | [docs/etapa2/extraccion.md](docs/etapa2/extraccion.md) |
+| Transformación y cuarentena | `analitica/etl/transformacion.py`, `dimensiones.py`, `calidad.py` | [docs/etapa2/etl-y-dag.md](docs/etapa2/etl-y-dag.md) |
+| Modelo dimensional y SCD2 | `analitica/etl/esquemas.py`, `catalogo.py`, `dimensiones.py` | [docs/etapa2/modelo.md](docs/etapa2/modelo.md) |
+| Publicación y recuperación | `analitica/etl/publicacion.py`, `verificacion.py` | [docs/etapa2/publicacion.md](docs/etapa2/publicacion.md) |
+| DAG de Airflow | `analitica/dags/medicitas_etl.py` | [docs/etapa2/etl-y-dag.md](docs/etapa2/etl-y-dag.md) |
+| Indicadores | `analitica/sql/indicadores/*.sql`, `analitica/docker/superset/init_superset.py` | [docs/etapa2/indicadores.md](docs/etapa2/indicadores.md) |
+| Superset, roles y RLS | `analitica/docker/superset/` | [docs/etapa2/seguridad.md](docs/etapa2/seguridad.md) |
+| Servicios de la capa analítica | `docker-compose.yml`, `analitica/docker/` | [docs/etapa2/arquitectura.md](docs/etapa2/arquitectura.md) |
+| Pruebas Etapa 1 | `api/pruebas/` | [docs/etapa1/pruebas.md](docs/etapa1/pruebas.md) |
+| Pruebas Etapa 2 | `analitica/pruebas/`, `analitica/datos/control/` | [docs/etapa2/pruebas.md](docs/etapa2/pruebas.md) |
+| Optimización (E2-12) | `analitica/rendimiento/` | [docs/etapa2/optimizacion.md](docs/etapa2/optimizacion.md) |
+| Plan, estado y reparto | | [docs/etapa2/PLAN.md](docs/etapa2/PLAN.md), [docs/etapa2/CONTEXTO.md](docs/etapa2/CONTEXTO.md) |
+| Uso de IA | | [docs/declaracion-ia.md](docs/declaracion-ia.md) |
 
 ## Comandos
 
@@ -61,17 +61,17 @@ Consolas: Superset http://localhost:8088, Airflow http://localhost:8081, Spark S
 3. **`05_semilla.sql` y `medicitas-realm.json` son generados.** Se editan en `scripts/generar_semilla.py` o en `keycloak/realm-base.json` y se regeneran.
 4. **La cuenta `medicitas_etl` no lee datos de pacientes.** Ninguna columna nueva de paciente, nota o motivo de cancelación entra a la extracción.
 5. **Todo procesamiento de datos del ETL es Spark** (DataFrames o Spark SQL), con esquema explícito. Nada de pandas ni bucles por fila.
-6. **Nunca sobrescribir un directorio visible del warehouse.** Se escribe en uno nuevo y se publica con `SET LOCATION` (ver `docs/etapa2/publicacion.md`).
-7. **Un cambio de comportamiento lleva su prueba** en `api/pruebas` o `analitica/pruebas`, y se actualiza el documento de esa parte y la matriz de `docs/etapa2/pruebas.md`.
+6. **Nunca sobrescribir un directorio visible del warehouse.** Se escribe en uno nuevo y se publica con `SET LOCATION` (ver [docs/etapa2/publicacion.md](docs/etapa2/publicacion.md)).
+7. **Un cambio de comportamiento lleva su prueba** en `api/pruebas` o `analitica/pruebas`, y se actualiza el documento de esa parte y la matriz de [docs/etapa2/pruebas.md](docs/etapa2/pruebas.md).
 8. **Si cambian las fórmulas de los indicadores,** se cambian en los `.sql`, en las métricas de `init_superset.py` y en `analitica/datos/control/esperado.json` (recalculado a mano).
 
 ## Convenciones
 
 - Idioma: español en código, comentarios, documentos y mensajes de commit.
-- Commits en imperativo y cortos ("Agrega ...", "Corrige ..."), **sin líneas de coautoría de IA**. El uso de IA se declara en `docs/declaracion-ia.md`.
+- Commits en imperativo y cortos ("Agrega ...", "Corrige ..."), **sin líneas de coautoría de IA**. El uso de IA se declara en [docs/declaracion-ia.md](docs/declaracion-ia.md).
 - Trabajo por ramas y PR contra `main`. Cada integrante hace commits con su usuario.
 - Secretos solo en `.env` (no se versiona). `.env.example` trae valores de desarrollo.
 
 ## Pendientes conocidos
 
-Ver la tabla de estado en `docs/etapa2/CONTEXTO.md`: optimización (E2-12) a cargo de Fabián, tag `etapa-1`, video y verificaciones de la declaración de IA.
+Ver la tabla de estado en [docs/etapa2/CONTEXTO.md](docs/etapa2/CONTEXTO.md): subir el tag `etapa-1`.

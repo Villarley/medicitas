@@ -1,3 +1,7 @@
+---
+tags: [etapa2, pruebas]
+---
+
 # Conjunto de control
 
 Tres lotes escritos a mano con el mismo formato que produce la extracción. Se cargan con `python -m etl.cli cargar-control --entorno control` y los usa `pruebas/test_control.py`. `esperado.json` se calculó a mano a partir de estas tablas, no corriendo el pipeline.
@@ -64,3 +68,10 @@ Control-dos, diciembre (16 reservada): ausentismo sin datos (0 con desenlace); c
 Control-tres, septiembre (12, por la hora local de Bogotá): ausentismo 0/1 = 0; cancelación 0; anticipación 72. Octubre (13 cancelada): ausentismo sin datos; cancelación 1; anticipación 24.
 
 Desglose control-uno octubre: Ana (1 atendida, 2 ausente, 5 reprogramada, 6 atendida) ausentismo 1/3; Bruno (3 cancelada, 4 y 7 atendidas) ausentismo 0.
+
+## Relacionado
+
+- [Pruebas de la Etapa 2](../../../docs/etapa2/pruebas.md)
+- [Indicadores](../../../docs/etapa2/indicadores.md)
+- [Modelo dimensional](../../../docs/etapa2/modelo.md)
+- [Inicio](../../../docs/Inicio.md)

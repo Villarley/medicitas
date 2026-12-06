@@ -1,3 +1,7 @@
+---
+tags: [etapa2, warehouse]
+---
+
 # Modelo dimensional (E2-7) y SCD tipo 2
 
 ## Estrella
@@ -38,7 +42,7 @@ Base `analitica` en Hive Metastore. Todas son tablas Parquet de Spark con `LOCAT
 | lote_id, aplicacion_id | string | Lote del que vino la versión y aplicación que la publicó |
 | mes_atencion | string AAAA-MM | Partición: mes de atención programada, hora local |
 
-Medidas aditivas: conteo de citas, `duracion_min`. Semiaditiva o promedio: `anticipacion_horas`. Las tasas no se guardan; se calculan al consultar (ver `indicadores.md`).
+Medidas aditivas: conteo de citas, `duracion_min`. Semiaditiva o promedio: `anticipacion_horas`. Las tasas no se guardan; se calculan al consultar (ver [indicadores.md](indicadores.md)).
 
 ### dim_clinica (SCD1)
 
@@ -86,7 +90,7 @@ Por `mes_atencion`. Razones:
 
 Se usa la hora local de la clínica: una cita a las 21:00 del 31 de octubre en Costa Rica es de octubre aunque en UTC ya sea noviembre (caso incluido en el conjunto de control, cita 7).
 
-Ubicaciones: `/data/warehouse/analitica.db/hechos_cita/mes_atencion=AAAA-MM/v_<aplicacion>/`. Cada versión de una partición tiene su propio directorio (ver `publicacion.md`).
+Ubicaciones: `/data/warehouse/analitica.db/hechos_cita/mes_atencion=AAAA-MM/v_<aplicacion>/`. Cada versión de una partición tiene su propio directorio (ver [publicacion.md](publicacion.md)).
 
 ## Claves sustitutas estables
 
@@ -144,3 +148,11 @@ Repetir el mismo cambio no crea otra versión. Las versiones no se solapan: cada
 Límite declarado: no se resuelven correcciones retroactivas del historial. Si en el OLTP se corrige la especialidad con una fecha anterior a la última versión, ese cambio se ignora (caso 4) en lugar de reescribir versiones pasadas y reasignar hechos ya publicados.
 
 Prueba: `test_control.py::test_scd2_asociacion_historica`. La Dra. Ana Uno pasa de Medicina general a Pediatría el 15 de octubre (lote CTRL_02); las citas 1, 2, 5 y 6 (creadas antes) quedan con Medicina general y la 14 y 15 (creadas después) con Pediatría. `test_repetir_lote` vuelve a aplicar CTRL_01 y CTRL_02 y la dimensión no cambia: la foto de dimensiones siempre sale del lote completo más reciente, y si igual llegara una foto vieja, la regla del caso 4 la ignora.
+
+## Relacionado
+
+- [Transformación y DAG](etl-y-dag.md)
+- [Publicación recuperable](publicacion.md)
+- [Indicadores](indicadores.md)
+- [Optimización medida](optimizacion.md)
+- [Inicio](../Inicio.md)

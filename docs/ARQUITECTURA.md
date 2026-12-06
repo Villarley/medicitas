@@ -1,3 +1,7 @@
+---
+tags: [indice, arquitectura]
+---
+
 # Arquitectura de MediCitas
 
 Documento central del sistema completo (Etapa 1 y Etapa 2): qué componentes hay, qué hace cada uno, cómo se conectan y dónde está la documentación de cada parte. Los detalles de cada pieza están en los documentos enlazados.
@@ -12,14 +16,14 @@ flowchart LR
     EV[Evaluador]
   end
 
-  subgraph oltp[Etapa 1 · Transaccional]
+  subgraph oltp[Etapa 1: Transaccional]
     API[API Go :8000]
     KC[Keycloak :8080]
     R1[(Redis<br/>caché API)]
     PG[(PostgreSQL OLTP :5432)]
   end
 
-  subgraph olap[Etapa 2 · Analítica]
+  subgraph olap[Etapa 2: Analítica]
     AF[Airflow<br/>scheduler + web :8081]
     SP[Spark<br/>jobs del ETL]
     VOL[/Volumen /data<br/>lotes, staging, warehouse Parquet/]
@@ -67,23 +71,23 @@ El único punto de contacto es la lectura que hace el ETL. El OLTP no empuja nad
 
 | Componente | Tecnología | Qué hace en el proyecto | Documentación |
 |---|---|---|---|
-| API | Go | Reservas, cancelaciones, reprogramaciones, desenlaces, catálogo, pacientes. Contrato `/api/v1`. | `README.md`, `docs/CONTRATO.md`, `api/CLAUDE.md` |
-| Base transaccional | PostgreSQL 16 | Fuente de verdad. Máquina de estados de la cita en triggers, RLS por clínica, perfiles de base por rol. | `docs/diseno.md`, `docs/multitenancy.md`, `db/CLAUDE.md` |
-| Identidad | Keycloak 26 | Inicio de sesión y tokens. La API solo valida. | `docs/identidad.md` |
-| Caché | Redis 7 | Disponibilidad de agenda, con invalidación por versiones. | `docs/cache.md` |
-| Concurrencia | PostgreSQL + Go | Una sola reserva por espacio; reintentos ante deadlock. | `docs/concurrencia.md` |
+| API | Go | Reservas, cancelaciones, reprogramaciones, desenlaces, catálogo, pacientes. Contrato `/api/v1`. | [README.md](../README.md), [docs/etapa1/CONTRATO.md](etapa1/CONTRATO.md), [api/CLAUDE.md](../api/CLAUDE.md) |
+| Base transaccional | PostgreSQL 16 | Fuente de verdad. Máquina de estados de la cita en triggers, RLS por clínica, perfiles de base por rol. | [docs/etapa1/diseno.md](etapa1/diseno.md), [docs/etapa1/multitenancy.md](etapa1/multitenancy.md), [db/CLAUDE.md](../db/CLAUDE.md) |
+| Identidad | Keycloak 26 | Inicio de sesión y tokens. La API solo valida. | [docs/etapa1/identidad.md](etapa1/identidad.md) |
+| Caché | Redis 7 | Disponibilidad de agenda, con invalidación por versiones. | [docs/etapa1/cache.md](etapa1/cache.md) |
+| Concurrencia | PostgreSQL + Go | Una sola reserva por espacio; reintentos ante deadlock. | [docs/etapa1/concurrencia.md](etapa1/concurrencia.md) |
 
 ### Etapa 2
 
 | Componente | Tecnología | Qué hace en el proyecto | Qué no hace | Documentación |
 |---|---|---|---|---|
-| Orquestador | Airflow 2.10 | Corre el DAG `medicitas_etl` cada hora (o a pedido): extraer, transformar, validar, publicar, verificar. Reintenta y registra. | No procesa datos. | `docs/etapa2/etl-y-dag.md` |
-| Motor de procesamiento | Spark 3.5 (PySpark, modo local) | Lee los cambios del OLTP, valida, deduplica, arma dimensiones y hechos, escribe Parquet. | No decide cuándo correr. | `docs/etapa2/extraccion.md`, `docs/etapa2/etl-y-dag.md` |
-| Almacenamiento | Parquet en el volumen `/data` | Lotes crudos, staging y el warehouse (estrella particionada por mes). | No tiene catálogo propio. | `docs/etapa2/modelo.md` |
-| Catálogo | Hive Metastore 3.1 | Qué tablas hay, columnas y carpeta de cada partición. Publicar es cambiar esa carpeta. | No guarda datos ni ejecuta consultas. | `docs/etapa2/publicacion.md` |
-| Servidor SQL | Spark Thrift Server | Spark SQL encendido como servidor (protocolo HiveServer2) para que Superset y otros manden consultas. | No escribe (volumen en solo lectura). | `docs/etapa2/arquitectura.md` |
-| Visualización | Superset 4.1 | Dashboard de los cuatro indicadores, métricas, filtros, un rol y una regla RLS por clínica, caché de resultados. | No se conecta al OLTP. | `docs/etapa2/indicadores.md`, `docs/etapa2/seguridad.md` |
-| Metadatos | PostgreSQL (`analitica-db`) | Bases separadas para el metastore, Airflow y Superset. | No guarda hechos. | `docs/etapa2/arquitectura.md` |
+| Orquestador | Airflow 2.10 | Corre el DAG `medicitas_etl` cada hora (o a pedido): extraer, transformar, validar, publicar, verificar. Reintenta y registra. | No procesa datos. | [docs/etapa2/etl-y-dag.md](etapa2/etl-y-dag.md) |
+| Motor de procesamiento | Spark 3.5 (PySpark, modo local) | Lee los cambios del OLTP, valida, deduplica, arma dimensiones y hechos, escribe Parquet. | No decide cuándo correr. | [docs/etapa2/extraccion.md](etapa2/extraccion.md), [docs/etapa2/etl-y-dag.md](etapa2/etl-y-dag.md) |
+| Almacenamiento | Parquet en el volumen `/data` | Lotes crudos, staging y el warehouse (estrella particionada por mes). | No tiene catálogo propio. | [docs/etapa2/modelo.md](etapa2/modelo.md) |
+| Catálogo | Hive Metastore 3.1 | Qué tablas hay, columnas y carpeta de cada partición. Publicar es cambiar esa carpeta. | No guarda datos ni ejecuta consultas. | [docs/etapa2/publicacion.md](etapa2/publicacion.md) |
+| Servidor SQL | Spark Thrift Server | Spark SQL encendido como servidor (protocolo HiveServer2) para que Superset y otros manden consultas. | No escribe (volumen en solo lectura). | [docs/etapa2/arquitectura.md](etapa2/arquitectura.md) |
+| Visualización | Superset 4.1 | Dashboard de los cuatro indicadores, métricas, filtros, un rol y una regla RLS por clínica, caché de resultados. | No se conecta al OLTP. | [docs/etapa2/indicadores.md](etapa2/indicadores.md), [docs/etapa2/seguridad.md](etapa2/seguridad.md) |
+| Metadatos | PostgreSQL (`analitica-db`) | Bases separadas para el metastore, Airflow y Superset. | No guarda hechos. | [docs/etapa2/arquitectura.md](etapa2/arquitectura.md) |
 
 ## 3. Conexiones
 
@@ -117,13 +121,13 @@ Lo que **no** está conectado, a propósito: Superset con el OLTP; la API con cu
 
 | Paso | Dónde | Qué pasa | Documento |
 |---|---|---|---|
-| 1 | API → PostgreSQL | Recepción cancela una cita. En la misma transacción, el trigger `cita_zz_version` sube `version` y asigna un `cambio_seq` nuevo. | `docs/etapa2/extraccion.md` |
-| 2 | Airflow | Al cumplirse la hora, el scheduler lanza una corrida de `medicitas_etl`. | `docs/etapa2/etl-y-dag.md` |
-| 3 | Spark → PostgreSQL | `etl_tomar_corte()` fija hasta dónde leer; Spark lee las citas entre el checkpoint y el corte y escribe un lote Parquet. El checkpoint avanza. | `docs/etapa2/extraccion.md` |
-| 4 | Spark | Valida (lo malo va a cuarentena), se queda con la versión mayor, arma la partición del mes afectado en staging. | `docs/etapa2/etl-y-dag.md`, `docs/etapa2/modelo.md` |
-| 5 | Spark | Revisa integridad: sin duplicados, sin citas perdidas, llaves válidas. | `docs/etapa2/modelo.md` |
-| 6 | Spark → Hive Metastore | Bandera en "publicando", cambio de carpeta de la partición, bandera en "disponible", vaciado de caché. | `docs/etapa2/publicacion.md` |
-| 7 | Superset → Thrift → Parquet | El próximo gráfico que se abre consulta el warehouse y muestra la cita cancelada, solo a su clínica. | `docs/etapa2/indicadores.md`, `docs/etapa2/seguridad.md` |
+| 1 | API → PostgreSQL | Recepción cancela una cita. En la misma transacción, el trigger `cita_zz_version` sube `version` y asigna un `cambio_seq` nuevo. | [docs/etapa2/extraccion.md](etapa2/extraccion.md) |
+| 2 | Airflow | Al cumplirse la hora, el scheduler lanza una corrida de `medicitas_etl`. | [docs/etapa2/etl-y-dag.md](etapa2/etl-y-dag.md) |
+| 3 | Spark → PostgreSQL | `etl_tomar_corte()` fija hasta dónde leer; Spark lee las citas entre el checkpoint y el corte y escribe un lote Parquet. El checkpoint avanza. | [docs/etapa2/extraccion.md](etapa2/extraccion.md) |
+| 4 | Spark | Valida (lo malo va a cuarentena), se queda con la versión mayor, arma la partición del mes afectado en staging. | [docs/etapa2/etl-y-dag.md](etapa2/etl-y-dag.md), [docs/etapa2/modelo.md](etapa2/modelo.md) |
+| 5 | Spark | Revisa integridad: sin duplicados, sin citas perdidas, llaves válidas. | [docs/etapa2/modelo.md](etapa2/modelo.md) |
+| 6 | Spark → Hive Metastore | Bandera en "publicando", cambio de carpeta de la partición, bandera en "disponible", vaciado de caché. | [docs/etapa2/publicacion.md](etapa2/publicacion.md) |
+| 7 | Superset → Thrift → Parquet | El próximo gráfico que se abre consulta el warehouse y muestra la cita cancelada, solo a su clínica. | [docs/etapa2/indicadores.md](etapa2/indicadores.md), [docs/etapa2/seguridad.md](etapa2/seguridad.md) |
 
 Latencia: hasta una hora (la frecuencia del DAG). El dashboard muestra la hora de la última carga.
 
@@ -131,39 +135,48 @@ Latencia: hasta una hora (la frecuencia del DAG). El dashboard muestra la hora d
 
 | Garantía | Mecanismo | Documento | Prueba |
 |---|---|---|---|
-| Una clínica no ve datos de otra (OLTP) | RLS en PostgreSQL con `app.clinica_id` | `docs/multitenancy.md` | `api/pruebas/aislamiento_test.go` |
-| Un espacio no se reserva dos veces | Restricciones y triggers + reintentos | `docs/concurrencia.md` | `api/pruebas/carrera_test.go`, `deadlock_test.go` |
-| La extracción no pierde cambios | Secuencia + `LOCK SHARE` en el corte + checkpoint después de validar | `docs/etapa2/extraccion.md` | `analitica/pruebas/test_ca4_recuperacion.py` |
-| Repetir un lote no cambia nada | Versión por cita; una fila por cita | `docs/etapa2/publicacion.md` | `test_control.py::test_repetir_lote` |
-| No hay resultados parciales | Publicación por ubicación, diario, bandera con `assert_true` | `docs/etapa2/publicacion.md` | `test_ca4_recuperacion.py` |
-| Una clínica no ve datos de otra (dashboard) | Rol y RLS por clínica en Superset | `docs/etapa2/seguridad.md` | `test_ca7_aislamiento.py` |
-| Los indicadores son correctos | Conjunto de control calculado a mano | `docs/etapa2/indicadores.md` | `test_control.py`, `test_ca6_superset.py` |
-| Nada de pacientes en la analítica | Permisos por columna de `medicitas_etl` | `docs/etapa2/seguridad.md` | `docs/etapa2/extraccion.md` |
+| Una clínica no ve datos de otra (OLTP) | RLS en PostgreSQL con `app.clinica_id` | [docs/etapa1/multitenancy.md](etapa1/multitenancy.md) | `api/pruebas/aislamiento_test.go` |
+| Un espacio no se reserva dos veces | Restricciones y triggers + reintentos | [docs/etapa1/concurrencia.md](etapa1/concurrencia.md) | `api/pruebas/carrera_test.go`, `deadlock_test.go` |
+| La extracción no pierde cambios | Secuencia + `LOCK SHARE` en el corte + checkpoint después de validar | [docs/etapa2/extraccion.md](etapa2/extraccion.md) | `analitica/pruebas/test_ca4_recuperacion.py` |
+| Repetir un lote no cambia nada | Versión por cita; una fila por cita | [docs/etapa2/publicacion.md](etapa2/publicacion.md) | `test_control.py::test_repetir_lote` |
+| No hay resultados parciales | Publicación por ubicación, diario, bandera con `assert_true` | [docs/etapa2/publicacion.md](etapa2/publicacion.md) | `test_ca4_recuperacion.py` |
+| Una clínica no ve datos de otra (dashboard) | Rol y RLS por clínica en Superset | [docs/etapa2/seguridad.md](etapa2/seguridad.md) | `test_ca7_aislamiento.py` |
+| Los indicadores son correctos | Conjunto de control calculado a mano | [docs/etapa2/indicadores.md](etapa2/indicadores.md) | `test_control.py`, `test_ca6_superset.py` |
+| Nada de pacientes en la analítica | Permisos por columna de `medicitas_etl` | [docs/etapa2/seguridad.md](etapa2/seguridad.md) | [docs/etapa2/extraccion.md](etapa2/extraccion.md) |
 
 ## 6. Despliegue
 
-Todo corre con `docker compose up --build -d` (o `make arrancar`). Servicios, imágenes, puertos, volúmenes y recursos medidos: `docs/etapa2/arquitectura.md`. Comandos de uso: `README.md` y `Makefile`.
+Todo corre con `docker compose up --build -d` (o `make arrancar`). Servicios, imágenes, puertos, volúmenes y recursos medidos: [docs/etapa2/arquitectura.md](etapa2/arquitectura.md). Comandos de uso: [README.md](../README.md) y `Makefile`.
 
 ## 7. Índice de documentación
 
 | Tema | Documento |
 |---|---|
-| Contexto rápido de la Etapa 2 | `docs/etapa2/CONTEXTO.md` |
-| Plan y reparto | `docs/etapa2/PLAN.md` |
-| Modelo relacional | `docs/diseno.md` |
-| Multi-tenancy | `docs/multitenancy.md` |
-| Concurrencia | `docs/concurrencia.md` |
-| Identidad | `docs/identidad.md` |
-| Caché de la API | `docs/cache.md` |
-| Pruebas Etapa 1 | `docs/pruebas.md` |
-| Servicios de la capa analítica | `docs/etapa2/arquitectura.md` |
-| Extracción | `docs/etapa2/extraccion.md` |
-| Transformación y DAG | `docs/etapa2/etl-y-dag.md` |
-| Modelo dimensional | `docs/etapa2/modelo.md` |
-| Publicación | `docs/etapa2/publicacion.md` |
-| Indicadores y Superset | `docs/etapa2/indicadores.md` |
-| Seguridad analítica | `docs/etapa2/seguridad.md` |
-| Pruebas Etapa 2 | `docs/etapa2/pruebas.md` |
-| Optimización | `docs/etapa2/optimizacion.md` |
-| Uso de IA | `docs/declaracion-ia.md` |
-| Contexto para asistentes de IA | `CLAUDE.md`, `api/CLAUDE.md`, `db/CLAUDE.md`, `analitica/CLAUDE.md` |
+| Contexto rápido de la Etapa 2 | [docs/etapa2/CONTEXTO.md](etapa2/CONTEXTO.md) |
+| Plan y reparto | [docs/etapa2/PLAN.md](etapa2/PLAN.md) |
+| Modelo relacional | [docs/etapa1/diseno.md](etapa1/diseno.md) |
+| Multi-tenancy | [docs/etapa1/multitenancy.md](etapa1/multitenancy.md) |
+| Concurrencia | [docs/etapa1/concurrencia.md](etapa1/concurrencia.md) |
+| Identidad | [docs/etapa1/identidad.md](etapa1/identidad.md) |
+| Caché de la API | [docs/etapa1/cache.md](etapa1/cache.md) |
+| Pruebas Etapa 1 | [docs/etapa1/pruebas.md](etapa1/pruebas.md) |
+| Servicios de la capa analítica | [docs/etapa2/arquitectura.md](etapa2/arquitectura.md) |
+| Extracción | [docs/etapa2/extraccion.md](etapa2/extraccion.md) |
+| Transformación y DAG | [docs/etapa2/etl-y-dag.md](etapa2/etl-y-dag.md) |
+| Modelo dimensional | [docs/etapa2/modelo.md](etapa2/modelo.md) |
+| Publicación | [docs/etapa2/publicacion.md](etapa2/publicacion.md) |
+| Indicadores y Superset | [docs/etapa2/indicadores.md](etapa2/indicadores.md) |
+| Seguridad analítica | [docs/etapa2/seguridad.md](etapa2/seguridad.md) |
+| Pruebas Etapa 2 | [docs/etapa2/pruebas.md](etapa2/pruebas.md) |
+| Optimización | [docs/etapa2/optimizacion.md](etapa2/optimizacion.md) |
+| Uso de IA | [docs/declaracion-ia.md](declaracion-ia.md) |
+| Contexto para asistentes de IA | [CLAUDE.md](../CLAUDE.md), [api/CLAUDE.md](../api/CLAUDE.md), [db/CLAUDE.md](../db/CLAUDE.md), [analitica/CLAUDE.md](../analitica/CLAUDE.md) |
+
+## Relacionado
+
+- [Inicio](Inicio.md)
+- [Arquitectura de la Etapa 2](etapa2/arquitectura.md)
+- [Contrato técnico de la Etapa 1](etapa1/CONTRATO.md)
+- [Contexto de la Etapa 2](etapa2/CONTEXTO.md)
+- [Mapa para asistentes de IA](../CLAUDE.md)
+- [Declaración de uso de IA](declaracion-ia.md)

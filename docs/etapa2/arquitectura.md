@@ -1,4 +1,8 @@
-# Etapa 2 · Arquitectura y ejecución local
+---
+tags: [etapa2, infraestructura]
+---
+
+# Etapa 2: Arquitectura y ejecución local
 
 Vista del sistema completo, conexiones entre componentes e índice de documentos: [../ARQUITECTURA.md](../ARQUITECTURA.md). Este archivo entra en el detalle de los servicios de la capa analítica.
 
@@ -87,3 +91,12 @@ Máquina de prueba: 2 vCPU, 8 GB de RAM, Linux. Con todo arriba y en reposo:
 | resto | < 0,1 GB cada uno |
 
 Imágenes: unos 12 GB en disco. Datos con la semilla: 8 MB en `/data`. Un ciclo incremental tarda alrededor de un minuto, casi todo en arrancar la JVM de cada tarea. Recomendado: 8 GB asignados a Docker Desktop.
+
+## Relacionado
+
+- [Extracción por lotes](extraccion.md)
+- [Transformación y DAG](etl-y-dag.md)
+- [Publicación recuperable](publicacion.md)
+- [Seguridad de la capa analítica](seguridad.md)
+- [Plan de la Etapa 2](PLAN.md)
+- [Inicio](../Inicio.md)

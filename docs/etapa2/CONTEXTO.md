@@ -1,4 +1,8 @@
-# MediCitas · Contexto del proyecto (Etapa 2)
+---
+tags: [etapa2, plan]
+---
+
+# MediCitas: Contexto del proyecto (Etapa 2)
 
 Documento para ponerse al día rápido: qué es el proyecto, qué se pidió, qué está hecho, dónde está cada cosa y qué falta. Sirve para leerlo antes de revisar el código o para cargarlo como contexto en otra herramienta.
 
@@ -138,10 +142,10 @@ Claves en `.env`. Recomendado: 8 GB para Docker.
 |---|---|
 | E2-1 a E2-11 y SCD2 | Hecho y probado desde una instalación limpia |
 | Pruebas | Etapa 1 completa, 22 pruebas de la Etapa 2 y CA1 pasando |
-| E2-12 (optimización) | Pendiente, Fabián. Guía en `docs/etapa2/optimizacion.md` |
-| Tag `etapa-1` | Pendiente de subir |
-| Video (hasta 10 min) | Pendiente |
-| Declaración de IA | Falta la parte de verificaciones del grupo |
+| E2-12 (optimización) | Hecho. Poda de particiones en los indicadores, 1,31 veces en la mediana; informe en [optimizacion.md](optimizacion.md) |
+| Tag `etapa-1` | Creado en local sobre `0374fcf`; falta `git push origin etapa-1` |
+| Video (hasta 10 min) | Grabado: `video-demo-etapa-2.mp4` en la raíz del repositorio; guion en [video.md](video.md) |
+| Declaración de IA | Completa, con las verificaciones del grupo |
 | Compose base del profe | No lo tenemos; se armó uno propio con las mismas piezas |
 | Fechas de entrega y defensa | Por confirmar en Discord |
 
@@ -153,4 +157,13 @@ Claves en `.env`. Recomendado: 8 GB para Docker.
 | Fabián | E2-12 completo (generador de datos de rendimiento, experimento, informe), revisión del dashboard, regresión de la Etapa 1 y video |
 | Los dos | Poder seguir un registro de la API a Superset y explicar cada decisión de la sección 5. La defensa es individual. |
 
-Commits sin coautoría de IA; el uso de IA se declara en `docs/declaracion-ia.md`.
+Commits sin coautoría de IA; el uso de IA se declara en [declaracion-ia.md](../declaracion-ia.md).
+
+## Relacionado
+
+- [Plan de la Etapa 2](PLAN.md)
+- [Arquitectura](arquitectura.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Guion del video](video.md)
+- [Declaración de uso de IA](../declaracion-ia.md)
+- [Inicio](../Inicio.md)

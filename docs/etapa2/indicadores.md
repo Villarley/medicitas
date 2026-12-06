@@ -1,3 +1,7 @@
+---
+tags: [etapa2, superset]
+---
+
 # Indicadores (E2-9)
 
 Las cuatro consultas están en `analitica/sql/indicadores/` y corren en Spark SQL sobre la estrella (`analitica.hechos_cita` con sus dimensiones). Parámetros: `${db}`, `${clinica}` (código), `${desde}` y `${hasta}` (fechas de atención en hora local, inclusivas). Cada una devuelve el total y los desgloses por profesional y por servicio (`GROUPING SETS`, columna `nivel`).
@@ -58,3 +62,13 @@ La clave de caché de Superset incluye las cláusulas RLS del usuario, así que 
 `test_ca2_recorrido.py` reserva y cancela por la API, corre el DAG y verifica que el conteo que ve la clínica en Superset cambia después de cada lote.
 
 Exportación de datasets, gráficos, dashboard y conexión: `analitica/superset/export/` (`make exportar-superset`). La fuente de verdad es `init_superset.py`, que los crea al arrancar.
+
+## Relacionado
+
+- [Modelo dimensional](modelo.md)
+- [Publicación recuperable](publicacion.md)
+- [Seguridad de la capa analítica](seguridad.md)
+- [Optimización medida](optimizacion.md)
+- [Conjunto de control](../../analitica/datos/control/README.md)
+- [Caché de disponibilidad](../etapa1/cache.md)
+- [Inicio](../Inicio.md)

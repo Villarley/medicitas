@@ -1,3 +1,7 @@
+---
+tags: [etapa2, warehouse]
+---
+
 # Actualización idempotente y publicación recuperable (E2-8)
 
 ## La pregunta de la defensa
@@ -11,7 +15,7 @@ Sí, por tres mecanismos que no dependen uno del otro:
 | El mismo registro dos veces en un lote | Ventana por `cita_id`, gana una fila; la otra va a cuarentena como `DUPLICADO` | `transformacion.py`, paso 5 |
 | El mismo lote aplicado dos veces | La versión ya está en el hecho: `VERSION_YA_APLICADA`, no se reescribe nada | `transformacion.py`, paso 6 |
 | Una versión vieja que llega tarde | `VERSION_ANTIGUA`: nunca reemplaza una versión mayor | `transformacion.py`, paso 6, y la regla `sin_retroceso_de_version` |
-| La extracción muere a mitad | El lote queda `.tmp`, el checkpoint no se mueve | `extraccion.md` |
+| La extracción muere a mitad | El lote queda `.tmp`, el checkpoint no se mueve | [extraccion.md](extraccion.md) |
 | La transformación muere a mitad | Staging no es visible; la próxima corrida lo rehace | |
 | La publicación muere a mitad | Diario + bandera: las consultas quedan bloqueadas hasta completar o revertir | abajo |
 
@@ -83,3 +87,11 @@ Pruebas (`test_ca4_recuperacion.py`):
 ## Limpieza
 
 Las versiones viejas de particiones y dimensiones se conservan. Con los volúmenes del proyecto ocupan poco. Si hiciera falta, se pueden borrar los `v_*` que no son la ubicación actual de ninguna partición ni aparecen en un diario abierto; no lo automatizamos.
+
+## Relacionado
+
+- [Extracción por lotes](extraccion.md)
+- [Modelo dimensional](modelo.md)
+- [Indicadores](indicadores.md)
+- [Pruebas de la Etapa 2](pruebas.md)
+- [Inicio](../Inicio.md)

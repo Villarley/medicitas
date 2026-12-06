@@ -1,20 +1,20 @@
-# analitica/ · Capa analítica (Etapa 2)
+# analitica/: Capa analítica (Etapa 2)
 
-Contexto general en `../CLAUDE.md`; arquitectura y conexiones en `../docs/ARQUITECTURA.md`; detalle de cada parte en `../docs/etapa2/`.
+Contexto general en [../CLAUDE.md](../CLAUDE.md); arquitectura y conexiones en [../docs/ARQUITECTURA.md](../docs/ARQUITECTURA.md); detalle de cada parte en `../docs/etapa2/`.
 
 ## Carpetas
 
 | Carpeta | Qué hay | Documento |
 |---|---|---|
-| `etl/` | Paquete Python con los jobs PySpark. Punto de entrada: `python -m etl.cli <comando>` | `docs/etapa2/etl-y-dag.md` |
-| `dags/` | DAG `medicitas_etl` | `docs/etapa2/etl-y-dag.md` |
-| `sql/indicadores/` | Los cuatro indicadores en Spark SQL, con `${db}`, `${clinica}`, `${desde}`, `${hasta}` | `docs/etapa2/indicadores.md` |
-| `docker/` | Imágenes y arranque de Hive Metastore, Airflow, Superset y la base de metadatos | `docs/etapa2/arquitectura.md` |
-| `docker/superset/init_superset.py` | Crea conexión, datasets, métricas, gráficos, dashboard, roles, cuentas y RLS | `docs/etapa2/indicadores.md`, `docs/etapa2/seguridad.md` |
-| `datos/control/` | Conjunto de control y `esperado.json` calculado a mano | `datos/control/README.md` |
-| `pruebas/` | Pruebas CA1 a CA7 (pytest, corren en `airflow-scheduler`) | `docs/etapa2/pruebas.md` |
+| `etl/` | Paquete Python con los jobs PySpark. Punto de entrada: `python -m etl.cli <comando>` | [docs/etapa2/etl-y-dag.md](../docs/etapa2/etl-y-dag.md) |
+| `dags/` | DAG `medicitas_etl` | [docs/etapa2/etl-y-dag.md](../docs/etapa2/etl-y-dag.md) |
+| `sql/indicadores/` | Los cuatro indicadores en Spark SQL, con `${db}`, `${clinica}`, `${desde}`, `${hasta}` | [docs/etapa2/indicadores.md](../docs/etapa2/indicadores.md) |
+| `docker/` | Imágenes y arranque de Hive Metastore, Airflow, Superset y la base de metadatos | [docs/etapa2/arquitectura.md](../docs/etapa2/arquitectura.md) |
+| `docker/superset/init_superset.py` | Crea conexión, datasets, métricas, gráficos, dashboard, roles, cuentas y RLS | [docs/etapa2/indicadores.md](../docs/etapa2/indicadores.md), [docs/etapa2/seguridad.md](../docs/etapa2/seguridad.md) |
+| `datos/control/` | Conjunto de control y `esperado.json` calculado a mano | [datos/control/README.md](datos/control/README.md) |
+| `pruebas/` | Pruebas CA1 a CA7 (pytest, corren en `airflow-scheduler`) | [docs/etapa2/pruebas.md](../docs/etapa2/pruebas.md) |
 | `superset/export/` | Exportación de Superset (evidencia; la fuente es `init_superset.py`) | |
-| `evidencia/` | Salidas de pruebas y capturas | `docs/etapa2/pruebas.md` |
+| `evidencia/` | Salidas de pruebas y capturas | [docs/etapa2/pruebas.md](../docs/etapa2/pruebas.md) |
 
 ## Módulos de `etl/`
 
@@ -37,4 +37,4 @@ Contexto general en `../CLAUDE.md`; arquitectura y conexiones en `../docs/ARQUIT
 
 - La carpeta se monta en `/opt/medicitas` dentro de los contenedores de Airflow: un cambio en `etl/` o `dags/` se ve sin reconstruir la imagen. `docker/superset/` sí requiere `docker compose build superset`.
 - Probar en un entorno de prueba, no en producción: `python -m etl.cli ciclo --entorno <nombre>`.
-- Las invariantes que no se pueden romper están en `docs/etapa2/publicacion.md` (sección "La pregunta de la defensa"). Si un cambio las toca, correr `make control` y `test_ca4_recuperacion.py`.
+- Las invariantes que no se pueden romper están en [docs/etapa2/publicacion.md](../docs/etapa2/publicacion.md) (sección "La pregunta de la defensa"). Si un cambio las toca, correr `make control` y `test_ca4_recuperacion.py`.

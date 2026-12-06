@@ -1,3 +1,7 @@
+---
+tags: [etapa2, pruebas]
+---
+
 # Pruebas de la Etapa 2 y matriz requisito, prueba, evidencia
 
 ## Cómo se corren
@@ -18,11 +22,11 @@ Duración aproximada en una máquina de 2 vCPU: control 6 min, CA4 6 min, CA2 8 
 
 `analitica/datos/control/lote_01.json` a `lote_03.json`. Tres clínicas (dos en Costa Rica, una en Bogotá para probar zona horaria), cuatro profesionales, cuatro servicios, tres especialidades más Pediatría. Contiene los cinco estados, una reprogramación, un duplicado exacto, una versión atrasada, una versión repetida, seis inválidos (estado inexistente, id nulo, rango invertido, profesional inexistente, versión 0, fecha ilegible), un cambio de especialidad (SCD2) y una cita a las 21:00 del 31 de octubre en Costa Rica (octubre en hora local, noviembre en UTC).
 
-Los resultados esperados (`esperado.json`) se calcularon a mano a partir de los JSON, no corriendo el pipeline. El detalle del cálculo está en `analitica/datos/control/README.md`.
+Los resultados esperados (`esperado.json`) se calcularon a mano a partir de los JSON, no corriendo el pipeline. El detalle del cálculo está en [conjunto de control](../../analitica/datos/control/README.md).
 
 ## Conjunto de rendimiento
 
-Lo genera Fabián para E2-12 con volumen y semilla configurables (ver `optimizacion.md`).
+`analitica/rendimiento/generar.py`, con volumen, meses, clínicas y semilla por parámetro. El usado en E2-12: 2.000.000 citas, 36 meses, 6 clínicas, semilla 2026 (justificación en [optimizacion.md](optimizacion.md)).
 
 ## Matriz
 
@@ -46,9 +50,21 @@ Lo genera Fabián para E2-12 con volumen y semilla configurables (ver `optimizac
 | CA6 | `test_control.py::test_desglose_por_profesional` | E2-9 | Control | Ausentismo por profesional | idem |
 | CA6 | `test_ca6_superset.py` | E2-9 | Producción | Métricas de Superset = consultas Spark SQL, por clínica y mes, y mes vacío sin datos | idem |
 | CA6 | Inspección visual del dashboard | E2-9 | Producción | Cuatro indicadores, filtros, última carga | `evidencia/dashboard-*.png` |
-| CA7 | `test_ca7_aislamiento.py` (6 pruebas) | E2-10 | Cuentas `admin.<clinica>` | Ver `seguridad.md` | `evidencia/pruebas-etapa2.txt` |
+| CA7 | `test_ca7_aislamiento.py` (6 pruebas) | E2-10 | Cuentas `admin.<clinica>` | Ver [seguridad.md](seguridad.md) | `evidencia/pruebas-etapa2.txt` |
 | CA8 | `go test ./...` en el contenedor de la API | Etapa 1 | Pila arriba | Pasan carrera, deadlock, identidad, aislamiento y el resto | `evidencia/pruebas-etapa1.txt` |
-| CA8 | Experimento de optimización | E2-12 | Ver `optimizacion.md` | Tres corridas por variante, mismo resultado | pendiente (Fabián) |
+| CA8 | `rendimiento/medir.py` | E2-12 | Conjunto de rendimiento cargado con el ETL ([optimizacion.md](optimizacion.md)) | 3 calentamientos y 10 corridas por variante, mismo resultado en todas, B lee una sola partición | `rendimiento/resultados/` (A 0,160 s, B 0,122 s de mediana; 36 contra 1 archivo) |
 | SCD2 | `test_control.py::test_scd2_asociacion_historica` | módulo SCD2 | Control con cambio de especialidad | Dos versiones sin solape; citas antes y después con su especialidad | `evidencia/pruebas-etapa2.txt` |
 
 La independencia del resultado esperado: en el control lo calculamos a mano; en CA6 de Superset comparamos contra otra implementación (los `.sql`), que a su vez está verificada contra el control; en CA2 y CA4 lo esperado sale del OLTP (conteos hasta el corte, estado devuelto por la API), no del warehouse.
+
+## Relacionado
+
+- [Conjunto de control](../../analitica/datos/control/README.md)
+- [Extracción por lotes](extraccion.md)
+- [Transformación y DAG](etl-y-dag.md)
+- [Publicación recuperable](publicacion.md)
+- [Indicadores](indicadores.md)
+- [Seguridad de la capa analítica](seguridad.md)
+- [Optimización medida](optimizacion.md)
+- [Pruebas de la Etapa 1](../etapa1/pruebas.md)
+- [Inicio](../Inicio.md)

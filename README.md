@@ -24,7 +24,7 @@ La primera vez Keycloak tarda alrededor de un minuto. Listo cuando `curl localho
 
 Para empezar de cero (base y realm nuevos): `docker compose down -v && docker compose up --build`.
 
-## Etapa 2 · Capa analítica OLAP
+## Etapa 2: Capa analítica OLAP
 
 La Etapa 2 suma, sobre el mismo sistema, una capa analítica por lotes: Spark extrae del OLTP con una cuenta de solo lectura, transforma con PySpark, publica tablas Parquet catalogadas en Hive Metastore y Superset las consulta por Spark Thrift Server. Airflow coordina el proceso. La versión entregada de la Etapa 1 es el tag `etapa-1`.
 
@@ -59,6 +59,8 @@ Otros comandos: `make estado` (checkpoint y lotes pendientes), `make reprocesar 
 | [docs/etapa2/seguridad.md](docs/etapa2/seguridad.md) | Privacidad, roles, RLS (E2-10) |
 | [docs/etapa2/pruebas.md](docs/etapa2/pruebas.md) | Matriz requisito, prueba, evidencia |
 | [docs/etapa2/optimizacion.md](docs/etapa2/optimizacion.md) | Experimento de optimización (E2-12) |
+| [docs/etapa2/video.md](docs/etapa2/video.md) | Guion del video de la entrega |
+| [video-demo-etapa-2.mp4](video-demo-etapa-2.mp4) | Video de la entrega de la Etapa 2 |
 
 Estructura nueva: `analitica/etl` (jobs PySpark), `analitica/dags`, `analitica/sql/indicadores`, `analitica/docker` (imágenes y arranque de Hive, Airflow y Superset), `analitica/datos/control`, `analitica/pruebas`, `analitica/superset/export`, `analitica/evidencia`, `Makefile`.
 
@@ -76,7 +78,7 @@ No hace falta preparar datos. La prueba de carrera sola, con detalle:
 docker compose exec api go test -count=1 -run Carrera -v ./pruebas/
 ```
 
-Qué prueba cubre cada requisito e invariante: [docs/pruebas.md](docs/pruebas.md).
+Qué prueba cubre cada requisito e invariante: [docs/etapa1/pruebas.md](docs/etapa1/pruebas.md).
 
 ## Usuarios de prueba
 
@@ -171,23 +173,23 @@ Roles: P = plataforma, A = admin de clínica, R = recepción, Pr = profesional.
 | GET `/pacientes/{id}/historial` | RF16 | A R Pr | | 200 citas con estado, la más reciente primero |
 | GET `/auditoria?usuario_id&paciente_id&desde&hasta&limite` | RF19 | A | | 200 |
 
-Bitácora (RF18): se registra la lectura y la escritura de datos de contacto (`GET`, `POST`, `PATCH` de un paciente) y de notas clínicas, en la misma transacción que la operación. Detalle en [docs/seguridad.md](docs/seguridad.md).
+Bitácora (RF18): se registra la lectura y la escritura de datos de contacto (`GET`, `POST`, `PATCH` de un paciente) y de notas clínicas, en la misma transacción que la operación.
 
 ## Documentación
+
+Toda la documentación está enlazada entre sí y se puede abrir como vault de Obsidian desde la raíz del repositorio ("Open folder as vault"). El punto de entrada es [docs/Inicio.md](docs/Inicio.md).
 
 | Documento | Contenido |
 |---|---|
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | **Empezar acá.** Sistema completo (Etapa 1 y 2): componentes, conexiones, flujo de un dato, garantías e índice de documentos |
-| [CLAUDE.md](CLAUDE.md) | Mapa del repositorio y reglas para asistentes de IA (también `api/`, `db/` y `analitica/CLAUDE.md`) |
-| [docs/diseno.md](docs/diseno.md) | Diagrama ER, diccionario de datos, 3FN paso a paso, desnormalizaciones |
-| [docs/multitenancy.md](docs/multitenancy.md) | Comparación de estrategias, la elegida y sus trade-offs, evidencia de I5 |
-| [docs/concurrencia.md](docs/concurrencia.md) | La pregunta rectora, nivel de aislamiento, deadlock |
-| [docs/identidad.md](docs/identidad.md) | Keycloak, validación del token, cómo se asocia la identidad con la clínica |
-| [docs/cache.md](docs/cache.md) | Clave, invalidación por versiones, medición antes y después |
-| [docs/seguridad.md](docs/seguridad.md) | Roles de base, matriz en el motor, parametrización, bitácora |
-| [docs/indices.md](docs/indices.md) | Cada índice con su plan de ejecución |
-| [docs/pruebas.md](docs/pruebas.md) | Informe de pruebas y trazabilidad a RF, invariantes y criterios |
-| [docs/CONTRATO.md](docs/CONTRATO.md) | Contrato técnico interno del grupo |
+| [CLAUDE.md](CLAUDE.md) | Mapa del repositorio y reglas para asistentes de IA (también [api/](api/CLAUDE.md), [db/](db/CLAUDE.md) y [analitica/CLAUDE.md](analitica/CLAUDE.md)) |
+| [docs/etapa1/diseno.md](docs/etapa1/diseno.md) | Diagrama ER, diccionario de datos, 3FN paso a paso, desnormalizaciones |
+| [docs/etapa1/multitenancy.md](docs/etapa1/multitenancy.md) | Comparación de estrategias, la elegida y sus trade-offs, evidencia de I5 |
+| [docs/etapa1/concurrencia.md](docs/etapa1/concurrencia.md) | La pregunta rectora, nivel de aislamiento, deadlock |
+| [docs/etapa1/identidad.md](docs/etapa1/identidad.md) | Keycloak, validación del token, cómo se asocia la identidad con la clínica |
+| [docs/etapa1/cache.md](docs/etapa1/cache.md) | Clave, invalidación por versiones, medición antes y después |
+| [docs/etapa1/pruebas.md](docs/etapa1/pruebas.md) | Informe de pruebas y trazabilidad a RF, invariantes y criterios |
+| [docs/etapa1/CONTRATO.md](docs/etapa1/CONTRATO.md) | Contrato técnico interno del grupo |
 | [docs/declaracion-ia.md](docs/declaracion-ia.md) | Declaración de uso de inteligencia artificial |
 
 ## Estructura
@@ -196,11 +198,10 @@ Bitácora (RF18): se registra la lectura y la escritura de datos de contacto (`G
 docker-compose.yml, .env.example
 db/init/        00_roles.sh, 01_esquema.sql, 02_reglas.sql, 03_seguridad.sql, 04_indices.sql, 05_semilla.sql (generado)
 keycloak/       realm-base.json, medicitas-realm.json (generado)
-scripts/        generar_semilla.py, demo.sh, explicar_indices.sql
-peticiones/     medicitas.http
-analitica/      etl/ (jobs PySpark), dags/, sql/indicadores/, docker/, datos/control/, pruebas/, superset/export/, evidencia/
+scripts/        generar_semilla.py
+analitica/      etl, dags, sql/indicadores, rendimiento, docker, datos/control, pruebas, superset/export, evidencia
 api/            cmd/api, cmd/medircache, internal/{auth,cache,citas,config,db,disponibilidad,errores,http,identidad,keycloak}, pruebas/
-docs/
+docs/           Inicio.md (índice), etapa1/, etapa2/, declaracion-ia.md
 ```
 
 Los datos semilla se regeneran con `python3 scripts/generar_semilla.py` (determinista).
