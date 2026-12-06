@@ -1,3 +1,7 @@
+---
+tags: [etapa1, concurrencia]
+---
+
 # Transacciones y concurrencia
 
 ## La pregunta del proyecto
@@ -52,3 +56,11 @@ El caso real: dos recepcionistas intercambian dos citas a la vez, A al espacio d
 ## Qué decidió una herramienta por nosotros
 
 No usamos ORM. pgx no cambia el nivel de aislamiento por su cuenta; aun así lo declaramos en cada transacción. El pool de pgx reutiliza conexiones: por eso el perfil (`SET LOCAL ROLE`) y la clínica (`set_config(..., true)`) son locales a la transacción y desaparecen al confirmar o deshacer.
+
+## Relacionado
+
+- [Diseño del modelo de datos](diseno.md)
+- [Caché de disponibilidad](cache.md)
+- [Pruebas de la Etapa 1](pruebas.md)
+- [Extracción por lotes](../etapa2/extraccion.md)
+- [Inicio](../Inicio.md)

@@ -1,4 +1,8 @@
-# MediCitas Etapa 1 · Contrato técnico común
+---
+tags: [etapa1, plan]
+---
+
+# MediCitas Etapa 1: Contrato técnico común
 
 Este archivo es la fuente de verdad que comparten Santiago (API) y Fabián (base de datos, infraestructura y documentación). Si algo cambia, se cambia aquí primero y se avisa al otro.
 
@@ -52,8 +56,7 @@ medicitas/
 └── docs/
     ├── CONTRATO.md           este archivo
     ├── concurrencia.md, identidad.md, cache.md      (primera mitad)
-    ├── diseno.md, multitenancy.md, indices.md,
-    │   seguridad.md, pruebas.md                     (segunda mitad)
+    ├── diseno.md, multitenancy.md, pruebas.md       (segunda mitad)
     └── declaracion-ia.md                            (los dos)
 ```
 
@@ -144,15 +147,15 @@ La API revisa la matriz primero (403 rápido) y el motor la vuelve a imponer con
 | GET `/salud` | | | 200 `{"estado":"ok"}` |
 | POST `/plataforma/clinicas` | RF1 | `{codigo, nombre, zona_horaria, admin:{username, nombre, apellidos, correo, clave}}` | 201 `{clinica, admin}`; 409 `DUPLICADO`; 422 |
 | GET `/plataforma/clinicas` | RF1 | | 200 lista (sin datos clínicos) |
-| GET `/usuarios` · POST `/usuarios` | RF2 | POST `{username, nombre, apellidos, correo, clave, rol}` (rol distinto de admin_plataforma) | 200 / 201; 409; 422 |
+| GET `/usuarios`, POST `/usuarios` | RF2 | POST `{username, nombre, apellidos, correo, clave, rol}` (rol distinto de admin_plataforma) | 200 / 201; 409; 422 |
 | PATCH `/usuarios/{id}` | RF2 | `{rol}` | 200; 404 |
 | DELETE `/usuarios/{id}` | RF2 | | 204 baja lógica (activo=false en base y deshabilitado en Keycloak) |
-| GET · POST `/especialidades` | RF3 | `{nombre}` | 200 / 201 |
-| GET · POST `/servicios` · PATCH `/servicios/{id}` | RF3 | `{nombre, duracion_min, especialidad_id}` · `{nombre?, activo?}` | 200 / 201; 422 |
-| GET · POST `/profesionales` | RF4 | `{nombre, especialidad_id, usuario_id?}` | 200 / 201 |
+| GET, POST `/especialidades` | RF3 | `{nombre}` | 200 / 201 |
+| GET, POST `/servicios`, PATCH `/servicios/{id}` | RF3 | `{nombre, duracion_min, especialidad_id}`, `{nombre?, activo?}` | 200 / 201; 422 |
+| GET, POST `/profesionales` | RF4 | `{nombre, especialidad_id, usuario_id?}` | 200 / 201 |
 | PUT `/profesionales/{id}/servicios` | RF4 | `{servicio_ids: [...]}` | 200 |
-| GET · POST `/profesionales/{id}/horarios` · DELETE `/horarios/{id}` | RF5 | `{dia_semana, hora_inicio "08:00", hora_fin "12:00"}` | 200 / 201 / 204; 409 `HORARIO_SOLAPADO` |
-| GET · POST `/profesionales/{id}/bloqueos` · DELETE `/bloqueos/{id}` | RF6 | `{inicio, fin, motivo}` (ISO 8601 con zona) | 201 `{bloqueo, conflictos:[citas vigentes dentro]}` |
+| GET, POST `/profesionales/{id}/horarios`, DELETE `/horarios/{id}` | RF5 | `{dia_semana, hora_inicio "08:00", hora_fin "12:00"}` | 200 / 201 / 204; 409 `HORARIO_SOLAPADO` |
+| GET, POST `/profesionales/{id}/bloqueos`, DELETE `/bloqueos/{id}` | RF6 | `{inicio, fin, motivo}` (ISO 8601 con zona) | 201 `{bloqueo, conflictos:[citas vigentes dentro]}` |
 | GET `/profesionales/{id}/conflictos` | RF6 | | 200 citas vigentes que caen en bloqueos |
 | GET `/disponibilidad?profesional_id&servicio_id&fecha=AAAA-MM-DD` | RF7 | | 200 `{fecha, profesional_id, servicio_id, espacios:[{inicio, fin}], fuente:"cache"|"base"}` |
 | GET `/disponibilidad/servicio?servicio_id&desde&hasta` | RF8 | rango máximo 14 días | 200 `{servicio_id, profesionales:[{profesional_id, nombre, dias:[{fecha, espacios}]}]}` |
@@ -161,9 +164,9 @@ La API revisa la matriz primero (403 rápido) y el motor la vuelve a imponer con
 | POST `/citas/{id}/reprogramar` | RF10 | `{inicio, profesional_id?}` | 201 cita nueva (`cita_origen_id` = la vieja); 409; 422 |
 | POST `/citas/{id}/cancelar` | RF11 | `{motivo}` | 200; 409 `TRANSICION_INVALIDA` |
 | POST `/citas/{id}/desenlace` | RF12 | `{desenlace: "atendida"|"ausente"}` | 200; 409; 422 `DESENLACE_PREMATURO` |
-| GET · POST `/pacientes` · GET · PATCH `/pacientes/{id}` | RF14 | `{identificacion, nombre, apellidos, fecha_nacimiento, telefono?, correo?}` | 200 / 201; 409 `DUPLICADO` |
+| GET, POST `/pacientes`, GET, PATCH `/pacientes/{id}` | RF14 | `{identificacion, nombre, apellidos, fecha_nacimiento, telefono?, correo?}` | 200 / 201; 409 `DUPLICADO` |
 | GET `/pacientes/{id}/historial` | RF16 | | 200 citas con estado |
-| POST · GET `/citas/{id}/nota` | RF15 | `{contenido}` | 201 / 200; 403 `NOTA_NO_PERMITIDA` |
+| POST, GET `/citas/{id}/nota` | RF15 | `{contenido}` | 201 / 200; 403 `NOTA_NO_PERMITIDA` |
 | GET `/auditoria?usuario_id&paciente_id&desde&hasta` | RF19 | | 200 |
 | GET `/agenda?fecha&profesional_id?` | RF20 | | 200 citas del día ordenadas |
 | GET `/reportes/citas-por-estado?desde&hasta` | RF21 | | 200 `{reservada: n, atendida: n, ...}` |
@@ -188,3 +191,12 @@ Bitácora (RF18): se registra lectura cuando la respuesta incluye teléfono o co
 - Por qué versiones y no borrar claves: si un lector calculó con datos viejos y escribe después de la invalidación, escribe bajo la versión vieja, que ya nadie consulta. Borrar claves deja esa ventana abierta.
 - Si Redis no responde, se calcula desde la base y se sigue (la base es la verdad).
 - RF8 no se cachea en esta etapa (se arma llamando al cálculo de RF7 por día, que sí usa la caché).
+
+## Relacionado
+
+- [Diseño del modelo de datos](diseno.md)
+- [Concurrencia](concurrencia.md)
+- [Identidad (Keycloak)](identidad.md)
+- [Caché de disponibilidad](cache.md)
+- [Plan de la Etapa 2](../etapa2/PLAN.md)
+- [Inicio](../Inicio.md)

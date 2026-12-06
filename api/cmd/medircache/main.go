@@ -4,7 +4,7 @@
 //
 // Hace las mismas consultas dos veces: primero con el encabezado X-Sin-Cache: 1
 // (la API lo respeta solo si CACHE_PERMITIR_BYPASS=1) y después normal.
-// Imprime una tabla markdown lista para docs/cache.md.
+// Imprime una tabla markdown lista para docs/etapa1/cache.md.
 package main
 
 import (

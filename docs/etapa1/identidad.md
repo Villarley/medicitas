@@ -1,3 +1,7 @@
+---
+tags: [etapa1, seguridad]
+---
+
 # Identidad delegada (Keycloak)
 
 ## Qué hace Keycloak y qué hacemos nosotros
@@ -47,3 +51,10 @@ Dos capas a propósito:
 ## Por qué no gRPC en esta etapa
 
 Lo consideramos. El enunciado pide una API REST y exactamente cuatro servicios en Compose (aplicación, motor relacional, Keycloak y Redis), así que un servicio gRPC aparte no cabe. Generar REST desde un `.proto` con grpc-gateway sí cabría, pero suma generación de código y otra capa que defender sin cambiar lo que se evalúa. Lo dejamos para la Etapa 2, cuando el sistema se separe en servicios que sí necesitan hablar entre ellos.
+
+## Relacionado
+
+- [Multitenancy](multitenancy.md)
+- [Pruebas de la Etapa 1](pruebas.md)
+- [Seguridad de la capa analítica](../etapa2/seguridad.md)
+- [Inicio](../Inicio.md)

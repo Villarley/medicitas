@@ -1,3 +1,7 @@
+---
+tags: [etapa1, pruebas]
+---
+
 # Informe de pruebas
 
 Con el stack arriba (`docker compose up --build`), un solo comando corre las unitarias y las de integración:
@@ -102,7 +106,7 @@ ok   medicitas/api/pruebas                  6.981s
 | I3 dentro de horario, fuera de bloqueos | Trigger de reserva + candado consultivo; no se borra un bloque de horario con citas dentro | `TestHorarioYBloqueos`, `TestHorarios`, `TestBloqueoYConflictos` |
 | I4 duración la define el servicio | Trigger calcula `fin`; UPDATE de campos de la cita prohibido; la API no cambia `duracion_min` | `TestDuracionInmutable`, `TestCatalogo` |
 | I5 aislamiento entre clínicas | Clínica desde la identidad + RLS `FORCE` + FK compuestas | `TestFugaEnCitasYDisponibilidad`, `TestFugaEnRutasDeGestion`, `TestAltaDeClinica` |
-| I6 bitácora inmutable | Sin permisos UPDATE/DELETE + triggers | `TestBitacoraInmutable`, `TestBitacoraDeContacto`. La capa de triggers se verificó a mano (ver `docs/seguridad.md`) |
+| I6 bitácora inmutable | Sin permisos UPDATE/DELETE + triggers | `TestBitacoraInmutable`, `TestBitacoraDeContacto`. La capa de triggers se verificó a mano |
 | I7 cancelar/reprogramar libera el espacio | Restricción parcial `WHERE estado = 'reservada'` | `TestCacheNoMiente`, `TestReprogramarSolapandoConsigoMisma`, `TestDeadlockIntercambio` |
 | I8 la caché no contradice la base | Invalidación por versiones después del commit | `TestCacheNoMiente`, `TestDisponibilidadSinCacheIgualConCache`, `TestDesactivarServicioInvalidaCache`, `TestHorarios`, `TestBloqueoYConflictos` |
 
@@ -129,3 +133,13 @@ Para la bitácora lo comprobamos con una mutación: quitamos el registro de lect
 ```
 
 La prueba de carrera discrimina por construcción: en cada una de sus 25 rondas exige exactamente un 201, un 409 y una sola cita vigente en la base. Si faltara la restricción de exclusión, las dos reservas confirmarían y la ronda fallaría.
+
+## Relacionado
+
+- [Diseño del modelo de datos](diseno.md)
+- [Multitenancy](multitenancy.md)
+- [Concurrencia](concurrencia.md)
+- [Identidad (Keycloak)](identidad.md)
+- [Caché de disponibilidad](cache.md)
+- [Pruebas de la Etapa 2](../etapa2/pruebas.md)
+- [Inicio](../Inicio.md)

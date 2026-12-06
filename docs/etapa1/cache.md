@@ -1,3 +1,7 @@
+---
+tags: [etapa1, rendimiento]
+---
+
 # Caché de disponibilidad (Redis)
 
 La consulta de RF7 es la que más se ejecuta, así que la servimos desde Redis. Redis nunca es la fuente de verdad: si falla o no tiene el dato, se calcula desde PostgreSQL.
@@ -60,3 +64,10 @@ Resultado en nuestra corrida (contenedores en una sola máquina, base con unas 6
 | Con caché (Redis) | 1.26 | 1.17 | 1.69 | 96% |
 
 Con caché el tiempo baja a la mitad. El 4% restante son las primeras consultas de cada combinación. La ganancia real es quitarle carga a la base cuando muchas recepciones consultan a la vez, y eso se mide con las pruebas de carga de la Etapa 2.
+
+## Relacionado
+
+- [Concurrencia](concurrencia.md)
+- [Pruebas de la Etapa 1](pruebas.md)
+- [Indicadores](../etapa2/indicadores.md)
+- [Inicio](../Inicio.md)

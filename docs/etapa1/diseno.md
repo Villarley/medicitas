@@ -1,3 +1,7 @@
+---
+tags: [etapa1, base-de-datos]
+---
+
 # Diseño del modelo de datos
 
 Esquema completo en `db/init/01_esquema.sql`. Reglas del motor (triggers) en `02_reglas.sql`, permisos y RLS en `03_seguridad.sql`, índices en `04_indices.sql`.
@@ -280,3 +284,12 @@ La única llave compuesta es `profesional_servicio (profesional_id, servicio_id)
 - Por clínica: 1 admin, 2 recepcionistas, 4 profesionales con usuario, horarios con jornada partida (algunos atienden sábado).
 - 40 pacientes por clínica, con cédula, fecha de nacimiento, teléfono y correo.
 - Citas desde 45 días atrás hasta 21 adelante del día en que se levanta la base, en todos los estados, con notas clínicas en buena parte de las atendidas. Las fechas son relativas para que siempre haya pasado y futuro.
+
+## Relacionado
+
+- [Multitenancy](multitenancy.md)
+- [Concurrencia](concurrencia.md)
+- [Pruebas de la Etapa 1](pruebas.md)
+- [Extracción por lotes](../etapa2/extraccion.md)
+- [Modelo dimensional](../etapa2/modelo.md)
+- [Inicio](../Inicio.md)
