@@ -1,4 +1,4 @@
--- MediCitas · reglas de negocio garantizadas por el motor (triggers)
+-- MediCitas: reglas de negocio garantizadas por el motor (triggers)
 -- Códigos de error propios (SQLSTATE clase MC) que la API traduce a HTTP:
 --   MC001 fuera del horario de atención                -> 422
 --   MC002 cae dentro de un bloqueo de agenda           -> 422

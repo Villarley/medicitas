@@ -1,4 +1,4 @@
--- MediCitas · permisos por perfil (menor privilegio) y Row-Level Security (aislamiento entre clínicas)
+-- MediCitas: permisos por perfil (menor privilegio) y Row-Level Security (aislamiento entre clínicas)
 SET ROLE medicitas_owner;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;

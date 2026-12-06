@@ -1,4 +1,4 @@
-# MediCitas · comandos de la Etapa 2 (también sirven para la Etapa 1).
+# MediCitas: comandos de la Etapa 2 (también sirven para la Etapa 1).
 
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c

@@ -1,4 +1,4 @@
-# MediCitas · Etapa 1 (núcleo transaccional) + Etapa 2 (capa analítica OLAP)
+# MediCitas: Etapa 1 (núcleo transaccional) + Etapa 2 (capa analítica OLAP)
 # cp .env.example .env && docker compose up --build -d
 # Los servicios se hablan por nombre dentro de la red de Compose.
 # Los puertos de las consolas analíticas quedan en 127.0.0.1: son herramientas
@@ -73,7 +73,7 @@ services:
       - "8000:8000"
 
   # ------------------------------------------------------------------
-  # Etapa 2 · capa analítica
+  # Etapa 2: capa analítica
   # ------------------------------------------------------------------
 
   # Prepara la zona persistente compartida: un único volumen montado en /data

@@ -1,4 +1,4 @@
--- MediCitas · esquema relacional (3FN)
+-- MediCitas: esquema relacional (3FN)
 -- Todo objeto lo crea y lo posee medicitas_owner.
 SET ROLE medicitas_owner;
 

@@ -1,5 +1,4 @@
--- MediCitas · índices
--- Cada uno se justifica con EXPLAIN (ANALYZE, BUFFERS) en docs/indices.md.
+-- MediCitas: índices
 -- Los de las restricciones de exclusión (gist sobre profesional/paciente + rango)
 -- ya existen y también sirven a la disponibilidad si la consulta usa tstzrange(...) && ....
 SET ROLE medicitas_owner;

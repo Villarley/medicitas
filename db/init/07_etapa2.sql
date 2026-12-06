@@ -1,4 +1,4 @@
--- MediCitas · Etapa 2: versión de la cita, secuencia de cambios y lectura para el ETL.
+-- MediCitas, Etapa 2: versión de la cita, secuencia de cambios y lectura para el ETL.
 -- Corre como superusuario (initdb): el relleno de las filas de la semilla necesita
 -- saltarse RLS. Los objetos nuevos quedan a nombre de medicitas_owner.
 

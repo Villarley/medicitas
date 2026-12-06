@@ -153,7 +153,7 @@ func CalcularDesdeBase(ctx context.Context, tx pgx.Tx, prof, servicio uuid.UUID,
 	// idx_cita_vigente_prof_inicio (profesional_id, inicio) lo resuelva en el Index
 	// Cond en vez de leer todas las citas vigentes del profesional y filtrar. Es
 	// exacto: un servicio dura como mucho 480 min, así que una cita que se cruza
-	// con el día empezó a lo sumo 8 h antes. Ver docs/indices.md.
+	// con el día empezó a lo sumo 8 h antes.
 	citas, err := intervalos(ctx, tx,
 		`SELECT inicio, fin FROM cita
 		  WHERE profesional_id = $1 AND estado = 'reservada'
