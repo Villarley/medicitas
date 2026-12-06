@@ -1,5 +1,7 @@
 # Etapa 2 · Arquitectura y ejecución local
 
+Vista del sistema completo, conexiones entre componentes e índice de documentos: [../ARQUITECTURA.md](../ARQUITECTURA.md). Este archivo entra en el detalle de los servicios de la capa analítica.
+
 ## Recorrido
 
 ```mermaid

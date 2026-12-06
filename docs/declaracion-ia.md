@@ -46,3 +46,7 @@ Qué hizo la herramienta, a partir del enunciado de la Etapa 2:
 Decisiones de diseño que propuso la herramienta: el corte por secuencia con `LOCK SHARE`, la publicación por cambio de ubicación de partición con diario y bandera, el bloqueo de consultas con `assert_true` en las vistas, el instante de creación para SCD2 y la política de cuarentena para dimensiones faltantes.
 
 Verificaciones (completar por el grupo): qué se revisó a mano, qué pruebas se corrieron y en qué máquina, qué se cambió de lo propuesto. El experimento de optimización (E2-12) lo hace Fabián; si usa la herramienta, lo declara acá.
+
+### Contexto para asistentes de IA
+
+Por recomendación del profesor en la revisión pasada, el repositorio tiene archivos `CLAUDE.md` (raíz, `api/`, `db/` y `analitica/`). Claude Code los lee al abrir el proyecto o al trabajar en esa carpeta. Tienen el mapa de componente, código y documento, los comandos, y las reglas que no se pueden romper (no tocar la API, no leer datos de pacientes, no sobrescribir el warehouse, qué pruebas correr después de cada cambio, commits sin coautoría de IA). Con eso la herramienta sabe dónde buscar antes de cambiar algo, y lo mismo sirve para quien llega nuevo al proyecto. El documento central que enlazan es `docs/ARQUITECTURA.md`.
