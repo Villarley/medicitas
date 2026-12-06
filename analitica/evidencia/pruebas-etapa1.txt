@@ -45,7 +45,7 @@
     --- PASS: TestTraducir/MC010 (0.00s)
     --- PASS: TestTraducir/MC011 (0.00s)
 PASS
-ok  	medicitas/api/internal/db	0.003s
+ok  	medicitas/api/internal/db	0.002s
 === RUN   TestCalcularEspacios
 === RUN   TestCalcularEspacios/jornada_partida_de_30_min
 === RUN   TestCalcularEspacios/servicio_de_45_no_cabe_al_final_del_bloque
@@ -71,7 +71,7 @@ ok  	medicitas/api/internal/db	0.003s
     --- PASS: TestCalcularEspacios/duración_inválida (0.00s)
     --- PASS: TestCalcularEspacios/zona_de_Panamá (0.00s)
 PASS
-ok  	medicitas/api/internal/disponibilidad	0.003s
+ok  	medicitas/api/internal/disponibilidad	0.006s
 ?   	medicitas/api/internal/errores	[no test files]
 === RUN   TestInstante
 --- PASS: TestInstante (0.00s)
@@ -80,66 +80,66 @@ ok  	medicitas/api/internal/disponibilidad	0.003s
 === RUN   TestRequerido
 --- PASS: TestRequerido (0.00s)
 PASS
-ok  	medicitas/api/internal/http	0.004s
+ok  	medicitas/api/internal/http	0.001s
 ?   	medicitas/api/internal/identidad	[no test files]
 ?   	medicitas/api/internal/keycloak	[no test files]
 === RUN   TestHorarios
---- PASS: TestHorarios (0.83s)
+--- PASS: TestHorarios (0.55s)
 === RUN   TestBloqueoYConflictos
---- PASS: TestBloqueoYConflictos (0.08s)
+--- PASS: TestBloqueoYConflictos (0.02s)
 === RUN   TestProfesionalSoloLoPropio
---- PASS: TestProfesionalSoloLoPropio (0.66s)
+--- PASS: TestProfesionalSoloLoPropio (0.21s)
 === RUN   TestAgendaDelDia
---- PASS: TestAgendaDelDia (0.30s)
+--- PASS: TestAgendaDelDia (0.08s)
 === RUN   TestFugaEnRutasDeGestion
---- PASS: TestFugaEnRutasDeGestion (0.36s)
+--- PASS: TestFugaEnRutasDeGestion (0.14s)
 === RUN   TestFugaEnCitasYDisponibilidad
---- PASS: TestFugaEnCitasYDisponibilidad (0.06s)
+--- PASS: TestFugaEnCitasYDisponibilidad (0.02s)
 === RUN   TestBitacoraInmutable
---- PASS: TestBitacoraInmutable (0.08s)
+--- PASS: TestBitacoraInmutable (0.02s)
 === RUN   TestCacheNoMiente
---- PASS: TestCacheNoMiente (0.06s)
+--- PASS: TestCacheNoMiente (0.02s)
 === RUN   TestDisponibilidadSinCacheIgualConCache
---- PASS: TestDisponibilidadSinCacheIgualConCache (0.04s)
+--- PASS: TestDisponibilidadSinCacheIgualConCache (0.01s)
 === RUN   TestDisponibilidadPorServicio
---- PASS: TestDisponibilidadPorServicio (0.05s)
+--- PASS: TestDisponibilidadPorServicio (0.01s)
 === RUN   TestCarreraUltimoEspacio
---- PASS: TestCarreraUltimoEspacio (0.64s)
+--- PASS: TestCarreraUltimoEspacio (3.50s)
 === RUN   TestCarreraMismoPaciente
---- PASS: TestCarreraMismoPaciente (1.15s)
+--- PASS: TestCarreraMismoPaciente (0.02s)
 === RUN   TestCatalogo
---- PASS: TestCatalogo (0.05s)
+--- PASS: TestCatalogo (0.01s)
 === RUN   TestDesactivarServicioInvalidaCache
---- PASS: TestDesactivarServicioInvalidaCache (0.05s)
+--- PASS: TestDesactivarServicioInvalidaCache (0.01s)
 === RUN   TestCicloDeLaCita
---- PASS: TestCicloDeLaCita (0.09s)
+--- PASS: TestCicloDeLaCita (0.02s)
 === RUN   TestDeadlockIntercambio
---- PASS: TestDeadlockIntercambio (2.41s)
+--- PASS: TestDeadlockIntercambio (5.58s)
 === RUN   TestErroresNoTumbanLaAPI
 --- PASS: TestErroresNoTumbanLaAPI (0.01s)
 === RUN   TestIdentidad
---- PASS: TestIdentidad (0.22s)
+--- PASS: TestIdentidad (0.08s)
 === RUN   TestKeycloakAdmin
---- PASS: TestKeycloakAdmin (0.62s)
+--- PASS: TestKeycloakAdmin (0.13s)
 === RUN   TestPacientes
---- PASS: TestPacientes (0.04s)
+--- PASS: TestPacientes (0.01s)
 === RUN   TestHistorialDelPaciente
---- PASS: TestHistorialDelPaciente (0.06s)
+--- PASS: TestHistorialDelPaciente (0.01s)
 === RUN   TestBitacoraDeContacto
---- PASS: TestBitacoraDeContacto (0.07s)
+--- PASS: TestBitacoraDeContacto (0.02s)
 === RUN   TestNotaClinica
---- PASS: TestNotaClinica (0.28s)
+--- PASS: TestNotaClinica (0.08s)
 === RUN   TestCitasPorEstado
---- PASS: TestCitasPorEstado (0.05s)
+--- PASS: TestCitasPorEstado (0.01s)
 === RUN   TestAltaDeClinica
---- PASS: TestAltaDeClinica (0.28s)
+--- PASS: TestAltaDeClinica (0.09s)
 === RUN   TestGestionDeUsuarios
---- PASS: TestGestionDeUsuarios (0.43s)
+--- PASS: TestGestionDeUsuarios (0.10s)
 === RUN   TestHorarioYBloqueos
---- PASS: TestHorarioYBloqueos (0.07s)
+--- PASS: TestHorarioYBloqueos (0.02s)
 === RUN   TestDuracionInmutable
---- PASS: TestDuracionInmutable (0.03s)
+--- PASS: TestDuracionInmutable (0.01s)
 === RUN   TestReprogramarSolapandoConsigoMisma
---- PASS: TestReprogramarSolapandoConsigoMisma (0.05s)
+--- PASS: TestReprogramarSolapandoConsigoMisma (0.01s)
 PASS
-ok  	medicitas/api/pruebas	9.161s
+ok  	medicitas/api/pruebas	10.802s
